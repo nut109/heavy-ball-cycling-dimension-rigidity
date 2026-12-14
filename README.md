@@ -37,7 +37,7 @@ heavy-ball-cycling-dimension-rigidity/
 ├── LICENSE                                # MIT License (code & logs); manuscript under CC BY 4.0
 ├── Makefile                               # One-command verification, provenance logging, SHA-256 & PDF build
 ├── SHA256SUMS                             # Verbatim SHA-256 manifest for code, scripts & logs
-├── .github/workflows/verify.yml           # GitHub Actions CI (Python 3.9/3.11/3.12: sha256 + verify-all)
+├── .github/workflows/verify.yml           # GitHub Actions CI (Python 3.11/3.12/3.13: sha256 + verify-all)
 ├── .gitignore
 ├── code/
 │   ├── certify_minimal_dimension.py       # Primary verifier: exact Fraction outward intervals + rational Sturm + Q(sqrt(5))[g] identity
