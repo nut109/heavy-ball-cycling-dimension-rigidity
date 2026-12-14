@@ -606,26 +606,26 @@ Table~\ref{tab:audit-map} links every mathematical certificate in Sections~\ref{
 \midrule
 Interval primitives & \texttt{Iv} (L63--180), \texttt{iv\_sqrt\_rat/iv\_sqrt} (L183--207), & \texttt{\_d\_*\_lo/hi} (L30--99), \texttt{DIv} (L102--192), \\
 (Lem.~\ref{lem:iv-sound}(i)--(ii)) & \texttt{CIv} (L309--355), \texttt{iv\_linear\_solve} (L599--625) & \texttt{CDIv} (L195--235) \\
-Trig.\ brackets (Lem.~\ref{lem:iv-sound}(iii)) & \texttt{iv\_pi} (L226--235), \texttt{iv\_cos\_sin\_2pi\_rat} (L282--306) & \texttt{div\_pi} (L238--251), \texttt{div\_cos\_sin\_2pi} (L257--313) \\
+Trig.\ brackets (Lem.~\ref{lem:iv-sound}(iii)) & \texttt{iv\_pi} (L226--231), \texttt{iv\_cos\_sin\_2pi\_rat} (L282--306) & \texttt{div\_pi} (L238--250), \texttt{div\_cos\_sin\_2pi} (L257--313) \\
 Exact Sturm \& $R_{\mathrm{low}}$ & \texttt{sturm\_count\_roots\_half\_open} (L454--490), & Recurrence jet \texttt{div\_P\_d\_eval\_jet} (L332--374), \\
-(Lem.~\ref{lem:sturm-iv}) & \texttt{certify\_iv\_poly\_pos\_via\_sturm} (L628--649) & centered cover \texttt{cross\_check\_cert\_0} (L476--506) \\
+(Lem.~\ref{lem:sturm-iv}) & \texttt{certify\_iv\_poly\_pos\_via\_sturm} (L628--649) & centered cover \texttt{verify\_poly\_pos\_cover} (L576--599) \\
 Heavy-Ball kernels & \texttt{hb\_P\_d\_poly\_rat/iv} (L664--694), & \texttt{div\_M/div\_phi} (L316--329), \\
 (Thm.~\ref{thm:cheb-reduction}, Lem.~\ref{lem:zero-sum}) & \texttt{hb\_M\_iv/phi\_iv/loop\_kernel\_iv} (L697--738) & \texttt{div\_loop\_K} (L381--396) \\
 \midrule
-Prop.~\ref{prop:ozf-cert} ($P_{\cv}$ no-cycle) & \texttt{certify\_theorem\_1\_3} (L754--782) & \texttt{cross\_check\_cert\_0} (L476--506) \\
-Thm.~\ref{thm:main-3d4d} (3D vs.\ 4D, $P_{\alg}$) & \texttt{certify\_main\_theorem\_A} (L789--975) & \texttt{cross\_check\_cert\_1} (L509--569), \\
+Prop.~\ref{prop:ozf-cert} ($P_{\cv}$ no-cycle) & \texttt{certify\_theorem\_1\_3} (L754--782) & \texttt{cross\_check\_cert\_0} (L602--632) \\
+Thm.~\ref{thm:main-3d4d} (3D vs.\ 4D, $P_{\alg}$) & \texttt{certify\_main\_theorem\_A} (L789--1044) & \texttt{cross\_check\_cert\_1} (L635--724), \\
  & (Sturm $M_8$, $R_7$, $L_A$, $L=[1,-1]$, $\norm{S}_{\op}<1$) & \texttt{verify\_explicit\_real\_trajectory} (L399--464; $100$) \\
-Thm.~\ref{thm:main-5d6d} (5D vs.\ 6D, $P_{21}$) & \texttt{certify\_main\_theorem\_B} (L982--1158) & \texttt{cross\_check\_cert\_2} (L572--629), \\
+Thm.~\ref{thm:main-5d6d} (5D vs.\ 6D, $P_{21}$) & \texttt{certify\_main\_theorem\_B} (L1051--1227) & \texttt{cross\_check\_cert\_2} (L727--819), \\
  & (IVT $\kappa_{21}$, Sturm $R_{20}$, $L_1, L_2$, $H=I_3, S=0$) & \texttt{verify\_explicit\_real\_trajectory} (L399--464; $441$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Artifact availability and SHA-256 manifest.}
-Both independent zero-dependency verifiers, their provenance-stamped execution logs (\texttt{certify\_exact\_fraction.log} and \texttt{verify\_cross\_check.log} in \texttt{logs/}, running in $3.58\text{\,s}$ and $2.70\text{\,s}$ respectively under Python~3.9.6), the Section~\ref{sec:discussion} diagnostic script (\texttt{scripts/\allowbreak explore\_dimension\_bounds.py}), a one-command \texttt{Makefile} (\texttt{make verify-all-logged sha256 pdf}), and a verbatim \texttt{SHA256SUMS} manifest are maintained at \url{https://github.com/nut109/heavy-ball-cycling-dimension-rigidity} and packaged alongside this manuscript. The three source scripts match the following SHA-256 checksums:
+Both independent zero-dependency verifiers, their provenance-stamped execution logs (\texttt{certify\_exact\_fraction.log} and \texttt{verify\_cross\_check.log} in \texttt{logs/}, running in $3.59\text{\,s}$ and $3.45\text{\,s}$ respectively under Python~3.9.6), the Section~\ref{sec:discussion} diagnostic script (\texttt{scripts/\allowbreak explore\_dimension\_bounds.py}), a one-command \texttt{Makefile} (\texttt{make verify-all-logged sha256 pdf}), and a verbatim \texttt{SHA256SUMS} manifest are maintained at \url{https://github.com/nut109/heavy-ball-cycling-dimension-rigidity} and packaged alongside this manuscript. The three source scripts match the following SHA-256 checksums:
 \begin{itemize}[leftmargin=1.8em, itemsep=0pt, topsep=2pt, parsep=0pt]
-  \item \texttt{code/certify\_minimal\_dimension.py}:\\{\scriptsize\texttt{2b82c05f4c51c3a63e81b3f07b5808232671c058122344f975816b43c5fb769e}}
-  \item \texttt{code/verify\_cross\_check.py}:\\{\scriptsize\texttt{baee9933e636532546f36355dcde9de251a19d57cac3263eafb16022347e3e6d}}
+  \item \texttt{code/certify\_minimal\_dimension.py}:\\{\scriptsize\texttt{fb225721f5c1827f503345b36495e43662ee7b54ebbc2aebc07c04e00cdd3fb6}}
+  \item \texttt{code/verify\_cross\_check.py}:\\{\scriptsize\texttt{cf90425e45369b29f11e9a26718da87daa1576e5490e751d0e599df63aea6228}}
   \item \texttt{scripts/explore\_dimension\_bounds.py}:\\{\scriptsize\texttt{8dce3db9536c266cb0ba6b397fa400ae5044acd26d18e54a58746c7274b845b9}}
 \end{itemize}
 
