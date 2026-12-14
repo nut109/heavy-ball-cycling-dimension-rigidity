@@ -1,0 +1,689 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations},
+  pdfauthor={Fashen Ren},
+  pdfsubject={MSC 2020: 90C25 (Primary); 65G20, 90C22, 37N40 (Secondary)},
+  pdfkeywords={Polyak heavy-ball method, smooth strongly convex optimization, periodic cycling, mixed-harmonic cycles, minimal ambient dimension, dimension rigidity, Schur complement, Chebyshev polynomials, Sturm sequence, computer-assisted proof}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Qc}{\mathcal{Q}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\cv}{\mathrm{cv}}
+\newcommand{\Cycle}{\mathrm{Cycle}}
+\newcommand{\aug}{\mathrm{aug}}
+\newcommand{\alg}{\mathrm{alg}}
+
+\title{\textbf{Dimension Rigidity of Polyak Heavy-Ball Cycling:\\Sharp 3D/4D and 5D/6D Separations}}
+\author{Fashen Ren\thanks{Email: \texttt{fren483@connect.hkust-gz.edu.cn}. ORCID: \href{https://orcid.org/0009-0006-4822-8620}{\texttt{0009-0006-4822-8620}}.}}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine sharp lower bounds on the ambient Euclidean dimension required to sustain mixed-harmonic periodic orbits of Polyak's heavy-ball method on the class $\F_{\kappa,1}(\R^{d})$ of $1$-smooth, $\kappa$-strongly convex functions, resolving open dimension-restriction questions posed by Fotopoulos--Helcig--Deck--Alsbach~\cite{Fotopoulos2026} (Conjecture~5.2) and Pasechnyuk-Vilensky--Tak\'a\v{c}~\cite{PVT2026}. Our proof rests on a three-stage algebraic framework: (i)~a radical-free bilateral Chebyshev polynomial reduction that collapses arbitrary unbounded periods $K \ge 3$ onto finite resonant supports, (ii)~$\Z$-zero-sum directed closed loops that eliminate trajectory potentials pointwise and obey an exact real-inner-product chirality duality, and (iii)~a Schur-complement rank-rigidity lemma showing that Hermitian orthogonality $H = U^* U = I_r$ combined with a strict operator-norm bound $\norm{S}_{\op} < 1$ on $S = U^\top U$ forces $d \ge 2r$. Applied to two explicit bifurcation points inside the quadratic convergence region $\Omega_{\cv}(\Qc_{\kappa,1})$, this framework establishes two strict ambient-dimension separations valid uniformly across all finite periods $K \ge 3$:
+\begin{enumerate}[label=(\Alph*), leftmargin=2.0em, itemsep=1pt, topsep=2pt]
+  \item \emph{Sharp 3D vs.\ 4D separation.} At the algebraic point $P_{\alg} = (\frac{1}{20}, \frac{97}{200}, g_{10})$ ($g_{10} \approx 2.617234$), isolated by Sturm's theorem, an $11$th-degree bilateral Chebyshev polynomial collapses all periods $K \ge 3$ to $K = 10$ on modes $\{2,3\}/10$. Combining the active zero-sum loop $L_A = [+1,+1,+1,-3]$ with the single $2$-step loop $L = [+1,-1]$ certifies $\norm{S}_{\op} \le 0.861850 < 1$, proving $P_{\alg} \in \Omega_{10\text{-cycle}}^{(4)} \setminus \Omega_{\Cycle}^{(3)}$ and thus $\Omega_{\Cycle}^{(1)} \subseteq \Omega_{\Cycle}^{(2)} \subseteq \Omega_{\Cycle}^{(3)} \subsetneq \Omega_{\Cycle}^{(4)}$.
+  \item \emph{Sharp 5D vs.\ 6D separation.} At the $3$-frequency $21$-cycle threshold point $P_{21} = (\kappa_{21}, \frac{769}{1250}, \frac{89631}{40000})$ ($\kappa_{21}^{-1} \approx 106.805512$), a $26$th-degree $6$-lag bilateral Chebyshev polynomial collapses all periods $K \ge 3$ to $K = 21$ on modes $\{3,4,5\}/21$; two active zero-sum loops $L_1 = [+1,+1,+1,+1,-4]$ and $L_2 = [+9,-4,-4,-4,+1,+1,+1]$ enforce pure equality rigidity $H = I_3$ and $S = 0$, proving $P_{21} \in \Omega_{21\text{-cycle}}^{(6)} \setminus \Omega_{\Cycle}^{(5)}$ and hence $\Omega_{\Cycle}^{(4)} \subseteq \Omega_{\Cycle}^{(5)} \subsetneq \Omega_{\Cycle}^{(6)}$.
+\end{enumerate}
+All algebraic certificates are verified with zero floating-point trust by a standalone exact rational (\texttt{fractions.Fraction}) Sturm and outward-interval implementation, and independently cross-checked by an $80$-digit directed-rounding \texttt{Decimal} verifier that also checks all $K^2$ Taylor--Hendrickx--Glineur interpolation inequalities directly on explicit coordinates in $\R^4$ and $\R^6$.
+
+\medskip\noindent
+\textbf{2020 Mathematics Subject Classification.} 90C25 (Primary); 65G20, 90C22, 37N40 (Secondary).
+
+\smallskip\noindent
+\textbf{Keywords.} Polyak heavy-ball method, smooth strongly convex optimization, periodic cycling, mixed-harmonic cycles, minimal ambient dimension, dimension rigidity, Schur complement, Chebyshev polynomials, Sturm sequence, computer-assisted proof.
+\end{abstract}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Polyak's heavy-ball method~\cite{Polyak1964} minimizes a $1$-smooth, $\kappa$-strongly convex objective $f \in \F_{\kappa,1}(\R^d)$ ($\kappa \in (0,1)$, where $L = 1$ by rescaling) via the constant-parameter two-step iteration
+\begin{equation}\label{eq:hb-iter}
+  z_{t+1} = (1 + \beta) z_t - \beta z_{t-1} - \gamma \nabla f(z_t),
+  \qquad (\kappa, \beta, \gamma) \in (0,1) \times (-1,1) \times (0,\infty).
+\end{equation}
+On the subclass $\Qc_{\kappa,1}$ of $1$-smooth, $\kappa$-strongly convex quadratics, the standard Schur--Cohn stability criterion yields asymptotic linear convergence on the open domain
+\begin{equation}\label{eq:quad-cv}
+  \Omega_{\cv}(\Qc_{\kappa,1})
+  := \big\{(\kappa, \beta, \gamma) \in (0,1) \times (-1,1) \times (0,\infty) : 0 < \gamma < 2(1+\beta)\big\},
+\end{equation}
+achieving the celebrated accelerated rate $(1 - \sqrt{\kappa})/(1 + \sqrt{\kappa})$ at Polyak's optimal tuning. Over general non-quadratic objectives in $\F_{\kappa,1}(\R^d)$, however, convergence can fail even deep inside $\Omega_{\cv}(\Qc_{\kappa,1})$~\cite{LRP2016}. Building on the smooth strongly convex interpolation framework of Taylor, Hendrickx, and Glineur~\cite{THG2017}, Goujaud, Taylor, and Dieuleveut~\cite{GTD2025} proved that heavy-ball fails to accelerate on $\F_{\kappa,1}(\R^2)$ by constructing explicit two-dimensional periodic cycles over roots of unity, and subsequently formulated two open problems~\cite{GTD2025Open}: whether acceleration is still impossible in dimension $d = 1$, and how the method behaves in the ``fractional'' gaps of $\Omega_{\cv}(\Qc_{\kappa,1})$ where neither standard short-horizon Lyapunov certificates nor single-frequency root-of-unity cycles were observed.
+
+Both free-dimension and univariate aspects of these riddles were recently resolved. Fotopoulos, Helcig, Deck, and Alsbach~\cite{Fotopoulos2026} proved non-acceleration in dimension $d = 1$ by projecting cyclic instances onto the real line, enlarged the known root-of-unity cycling domain to $\Omega_{\aug\text{-}\circ}$, and exhibited a higher-dimensional mixed-harmonic cycling instance outside $\Omega_{\aug\text{-}\circ}$. Independently, Pasechnyuk-Vilensky and Tak\'a\v{c}~\cite{PVT2026} resolved the dimension-uniform worst-case rate and the second riddle in free dimension, showing that the gaps between consecutive single-harmonic cycle tongues form Farey gaps partitioned into convergent regions (certified by finite-lag discrete O'Shea--Zames--Falb multipliers~\cite{OShea1967,ZF1968}) and divergent mixed-harmonic cycling domains whose threshold surface contains two-harmonic and three-harmonic analytic plateaus.
+
+These breakthroughs bring a sharp geometric question to the forefront: \emph{what is the minimal ambient Euclidean dimension $d$ required to realize mixed-harmonic heavy-ball cycling?} For a fixed dimension $d \ge 1$ and period $K \ge 3$, let $\Omega_{K\text{-cycle}}^{(d)} \subseteq \Omega_{\cv}(\Qc_{\kappa,1})$ denote the set of parameters $(\kappa,\beta,\gamma)$ admitting a function $f \in \F_{\kappa,1}(\R^d)$ and a non-constant $K$-periodic heavy-ball orbit $z_{t+K} = z_t$ in $\R^d$, and define the $d$-dimensional and free-dimensional cycling domains
+\begin{equation}\label{eq:cycle-sets}
+  \Omega_{\Cycle}^{(d)} := \bigcup_{K \ge 3} \Omega_{K\text{-cycle}}^{(d)},
+  \qquad
+  \Omega_{\Cycle} := \bigcup_{d \ge 1} \Omega_{\Cycle}^{(d)}.
+\end{equation}
+Both recent papers highlight the dimension-restricted problem as open: Fotopoulos et al.~\cite[Conjecture~5.2]{Fotopoulos2026} conjectured that $\Omega_{\Cycle}^{(2)} = \Omega_{\aug\text{-}\circ} \subsetneq \Omega_{\Cycle}$ (so two-dimensional cycling is strictly weaker than free-dimensional cycling), while Pasechnyuk-Vilensky and Tak\'a\v{c}~\cite[Section~4]{PVT2026} explicitly listed the smallest dimension of mixed-harmonic obstructions as an open question (their mixed-harmonic constructions use $\R^4$ or $\R^5$ for two harmonics and $\R^6$ for three harmonics).
+
+Proving a strict ambient-dimension separation $\Omega_{\Cycle}^{(d_1)} \subsetneq \Omega_{\Cycle}^{(d_2)}$ faces two fundamental obstructions. First, \emph{unbounded period}: ruling out a fixed period $K_0$ in $\R^{d_1}$ does not prevent slow wave-packet modulations of arbitrarily large period $K \to \infty$ from approximating a mixed-harmonic spectrum inside $\R^{d_1}$. Second, \emph{real-space folding}: even when a cycle's support is pinned to $r$ conjugate frequency pairs $\{\pm m_j/K\}_{j=1}^r$, standard orthogonal complex-plane realizations place each pair in an independent $\C \cong \R^2$ slice and use $2r$ real dimensions, whereas real trajectories could in principle compress $r$ elliptically polarized modes into fewer than $2r$ real dimensions (indeed, for $r = 1$, a single cosine wave already lives in $\R^1$, so $2r - 1 = 1$ suffices).
+
+In this paper, we overcome both obstructions via a unified algebraic and computer-assisted framework. By reducing signed-lag interpolation kernels to radical-free Chebyshev polynomials on $[-1, 1]$, we construct finite-lag bilateral certificates whose exact double roots collapse \emph{every} finite period $K \ge 3$ simultaneously onto a rigid finite spectrum. On that collapsed spectrum, $\Z$-zero-sum closed loops cancel the unknown function values pointwise and constrain the Hermitian Gram matrix $H = U^* U$ and complex symmetric Gram matrix $S = U^\top U$ of the active Fourier vectors. A one-line Schur-complement lemma then turns $H = I_r$ and $\norm{S}_{\op} < 1$ into the sharp dimension floor $d \ge 2r$. This yields two strict ambient-dimension separations, each sharp down to a single dimension below $2r$.
+
+\begin{theorem}[Sharp 3D vs.\ 4D separation at $P_{\alg}$]\label{thm:main-3d4d}
+Fix $(\kappa, \beta) = \big(\frac{1}{20}, \frac{97}{200}\big)$, and let $g_{10} \approx 2.617234158447036$ be the unique real root in $[\frac{261}{100}, \frac{262}{100}]$ of $A_4(g) + \sqrt{5}\, B_4(g) = 0$, where $A_4, B_4 \in \Z[g]$ are the quartic polynomials in~\eqref{eq:A4B4}. Then $P_{\alg} := \big(\frac{1}{20}, \frac{97}{200}, g_{10}\big) \in \Omega_{\cv}(\Qc_{\kappa,1})$ satisfies:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item $P_{\alg} \in \Omega_{10\text{-cycle}}^{(4)} \subseteq \Omega_{\Cycle}^{(4)}$ via a two-frequency orthogonal realization on modes $\{2,3\}/10$;
+  \item $P_{\alg} \notin \Omega_{\aug\text{-}\circ}$ (no single-frequency augmented root-of-unity cycle exists);
+  \item $P_{\alg} \notin \Omega_{K\text{-cycle}}^{(3)}$ for every finite integer period $K \ge 3$, so $P_{\alg} \notin \Omega_{\Cycle}^{(3)}$.
+\end{enumerate}
+Consequently, $\Omega_{\Cycle}^{(1)} \subseteq \Omega_{\Cycle}^{(2)} \subseteq \Omega_{\Cycle}^{(3)} \subsetneq \Omega_{\Cycle}^{(4)} \subseteq \Omega_{\Cycle}$.
+\end{theorem}
+
+Theorem~\ref{thm:main-3d4d} settles the strict-inclusion core $\Omega_{\Cycle}^{(2)} \subsetneq \Omega_{\Cycle}$ of~\cite[Conjecture~5.2]{Fotopoulos2026} and strengthens it by an entire ambient dimension: not even $\R^3$ can accommodate the two-harmonic $10$-cycle at $P_{\alg}$, regardless of how large the period $K$ is chosen.
+
+\begin{theorem}[Sharp 5D vs.\ 6D separation at $P_{21}$]\label{thm:main-5d6d}
+Fix $(\beta, \gamma) = \big(\frac{769}{1250}, \frac{89631}{40000}\big) = (0.6152, 2.240775)$, and let $\kappa_{21} \approx 0.009362812665754$ ($\kappa_{21}^{-1} \approx 106.8055119438$) be the exact root in $[\frac{936}{100000}, \frac{937}{100000}]$ of the $3 \times 3$ active-lag determinant~\eqref{eq:det21} on modes $\{3,4,5\}/21$ (lying on the three-harmonic plateau of~\cite[Theorem~3.17]{PVT2026}). Then $P_{21} := (\kappa_{21}, \frac{769}{1250}, \frac{89631}{40000}) \in \Omega_{\cv}(\Qc_{\kappa,1})$ satisfies:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item $P_{21} \in \Omega_{21\text{-cycle}}^{(6)} \subseteq \Omega_{\Cycle}^{(6)}$ via a three-frequency orthogonal realization on modes $\{3,4,5\}/21$;
+  \item every non-constant periodic orbit of any period $K \ge 3$ in any dimension $d \ge 1$ has minimal period $K = 21$ and its active Fourier vectors form a rigid orthogonal $6$-frame in $\R^d$ ($H = I_3$ and $S = 0$);
+  \item in particular, $P_{21} \notin \Omega_{K\text{-cycle}}^{(5)}$ for every $K \ge 3$, so $P_{21} \notin \Omega_{\Cycle}^{(5)}$.
+\end{enumerate}
+Consequently, $\Omega_{\Cycle}^{(4)} \subseteq \Omega_{\Cycle}^{(5)} \subsetneq \Omega_{\Cycle}^{(6)} \subseteq \Omega_{\Cycle}$.
+\end{theorem}
+
+Theorem~\ref{thm:main-5d6d} proves that moving from two to three interacting harmonics incurs a genuine jump in minimal Euclidean dimension: even $\R^5$ cannot sustain the three-harmonic $21$-cycle at $P_{21}$. Remarkably, whereas Theorem~\ref{thm:main-3d4d} requires one $2$-step inequality loop ($L = [+1,-1]$) to bound $\norm{S}_{\op} < 1$, Theorem~\ref{thm:main-5d6d} achieves pure \emph{equality rigidity} ($S = 0$) from two zero-mean active loops alone, with zero inequality slack required.
+
+As a companion illustration of our radical-free Chebyshev reduction right beside the $P_{\alg}$ bifurcation boundary, we also include a short exact rational no-cycle certificate at a neighboring fractional-set point.
+
+\begin{proposition}[Six-digit rational bilateral OZF certificate near $P_{\alg}$]\label{prop:ozf-cert}
+At $P_{\cv} := \big(\frac{1}{20}, \frac{97}{200}, \frac{261723}{100000}\big) \in \Omega_{\cv}(\Qc_{\kappa,1})$ (within $4.2 \times 10^{-6}$ of $P_{\alg}$), the $11$th-degree rational bilateral Chebyshev polynomial $P_{\cv}(u) := \sum_{d \in \{-9,-3,1,10\}} \lambda_d P_d(u)$ with weights $(\lambda_{-9}, \lambda_{-3}, \lambda_{1}, \lambda_{10}) = \frac{1}{100000}(267, 19201, 80397, 135)$ satisfies $P_{\cv}(u) > \frac{534}{10^9} > 0$ for all $u \in [-1, 1]$. Hence $P_{\cv} \notin \Omega_{\Cycle}$.
+\end{proposition}
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:cheb} derives the potential-separated cocoercivity identity and proves the exact radical-free bilateral Chebyshev polynomial reduction (Theorem~\ref{thm:cheb-reduction}) together with Proposition~\ref{prop:ozf-cert}. Section~\ref{sec:rigidity} develops the general-dimension $\Z$-zero-sum loop elimination machinery, proves the exact chirality duality identity (Lemma~\ref{lem:zero-sum}), and establishes the Schur-complement dimension lower-bound theorem (Theorem~\ref{thm:schur-rigidity}). Sections~\ref{sec:3d4d} and~\ref{sec:5d6d} apply this framework to prove Theorems~\ref{thm:main-3d4d} and~\ref{thm:main-5d6d}, respectively. Section~\ref{sec:discussion} examines the tightness of our single-loop bound via a global $\R^3$ Karp minimum-mean-cycle sweep, contrasts our results with $1$D single-frequency sharpness ($K = 5$) and the $13$-cycle $\{2,3\}/13$ decoupling, and states open questions. Appendix~\ref{app:interval} documents our zero-floating-point rational interval arithmetic, alternating trigonometric brackets, and Sturm positivity reduction, and Appendix~\ref{app:audit} provides a complete lemma-to-code audit map and SHA-256 verification manifest across both independent implementations.
+
+\section{Cocoercivity Reformulation and Bilateral Chebyshev Reduction}\label{sec:cheb}
+
+Let $f \in \F_{\kappa,1}(\R^d)$ with $\kappa \in (0,1)$, and denote $g_x := \nabla f(x)$. By the exact interpolation theorem of Taylor, Hendrickx, and Glineur~\cite[Theorem~4]{THG2017}, a finite labeled set $\{(x_a, g_a, f_a)\}_{a=0}^{K-1} \subset \R^d \times \R^d \times \R$ admits an interpolating function $f \in \F_{\kappa,1}(\R^d)$ if and only if every ordered pair $(a, b)$ satisfies the cocoercivity inequality
+\begin{equation}\label{eq:thg-interp}
+  I_{\kappa,1}(x_a, x_b)
+  := f_b - f_a - \ip{g_b}{x_b - x_a}
+  + \frac{1}{2(1-\kappa)}\Big(\norm{g_b - g_a}_2^2 + \kappa\norm{x_b - x_a}_2^2 - 2\kappa\ip{g_b - g_a}{x_b - x_a}\Big)
+  \le 0.
+\end{equation}
+On any heavy-ball trajectory $\{z_t\} \subset \R^d$ obeying~\eqref{eq:hb-iter}, the gradient is uniquely determined by three consecutive iterates via $g_t = \gamma^{-1}((1+\beta)z_t - \beta z_{t-1} - z_{t+1})$. Introducing the rescaled monotone operator pair and single-point modified potential
+\begin{equation}\label{eq:uv-D}
+  u_t := \frac{g_t - \kappa z_t}{1 - \kappa},
+  \qquad
+  v_t := \frac{z_t - g_t}{1 - \kappa} = z_t - u_t,
+  \qquad
+  \widetilde{D}_t := \frac{f(z_t) - \frac{\kappa}{2}\norm{z_t}_2^2}{1 - \kappa} - \frac{1}{2}\norm{u_t}_2^2,
+\end{equation}
+direct algebraic expansion separates~\eqref{eq:thg-interp} into a telescoping potential difference plus a pure bilinear kernel:
+\begin{equation}\label{eq:interp-sep}
+  \frac{I_{\kappa,1}(z_a, z_b)}{1 - \kappa} = \widetilde{D}_b - \widetilde{D}_a + \Qc(a, b) \le 0,
+  \qquad
+  \Qc(a, b) := \ip{u_b}{v_a - v_b}.
+\end{equation}
+
+Now consider a real $K$-periodic orbit $z_t \in \R^d$ ($K \ge 3$) with discrete Fourier expansion
+\begin{equation}\label{eq:fourier-real}
+  z_t = \mathbf{c}_0 + \sum_{m=1}^{K-1} \mathbf{c}_m \omega_K^{m t},
+  \qquad \omega_K := e^{2\pi\mathrm{i}/K},
+  \qquad \mathbf{c}_{K-m} = \overline{\mathbf{c}_m} \in \C^d.
+\end{equation}
+Substituting~\eqref{eq:fourier-real} into~\eqref{eq:hb-iter} and~\eqref{eq:uv-D} yields $\widehat{u}_m = M(m/K)\mathbf{c}_m$ and $\widehat{v}_m = (1 - M(m/K))\mathbf{c}_m$, where for continuous frequency $f \in \T := \R/\Z$,
+\begin{equation}\label{eq:M-def}
+  M(f) := \frac{(1 + \beta - \kappa\gamma) - \beta e^{-2\pi\mathrm{i} f} - e^{2\pi\mathrm{i} f}}{(1 - \kappa)\gamma}
+  = p(f) - \mathrm{i} q(f),
+\end{equation}
+with real and imaginary components
+\begin{equation}\label{eq:pq-def}
+  p(f) := \frac{(1 + \beta - \kappa\gamma) - (1 + \beta)\cos(2\pi f)}{(1 - \kappa)\gamma},
+  \qquad
+  q(f) := \frac{(1 - \beta)\sin(2\pi f)}{(1 - \kappa)\gamma}.
+\end{equation}
+For any nonzero signed integer lag $d \in \Z \setminus \{0\}$, averaging $\Qc(t, t+d)$ over $t \in \Z_K$ cancels all cross-frequency terms by Parseval's identity, leaving the real scalar frequency kernel
+\begin{equation}\label{eq:phi-def}
+  \phi(f, d)
+  := \RePart\!\Big[\overline{M(f)}\big(1 - M(f)\big)\big(e^{-2\pi\mathrm{i} f d} - 1\big)\Big]
+  = A(f)\big(\cos(2\pi f d) - 1\big) + q(f)\sin(2\pi f d),
+\end{equation}
+where $A(f) := p(f)(1 - p(f)) - q(f)^2$. Notice that $p(-f) = p(f)$, $q(-f) = -q(f)$, and $\sin(-2\pi f d) = -\sin(2\pi f d)$, so $\phi(-f, d) = \phi(f, d)$ is an \emph{even} function of $f \in \T$. The next theorem removes all trigonometric radicals from $\phi(f, d)$ across both signs of $d$.
+
+\begin{theorem}[Bilateral Chebyshev polynomial reduction and all-period duality]\label{thm:cheb-reduction}
+Let $u := \cos(2\pi f) \in [-1, 1)$, and let $T_n(u)$ and $U_{n-1}(u)$ denote the Chebyshev polynomials of the first and second kind.
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item \emph{Exact radical-free reduction.} For every signed integer lag $d \in \Z \setminus \{0\}$, the normalized kernel $\phi(f, d)/(1 - \cos(2\pi f))$ cancels all square-root branches $\sqrt{1 - u^2}$ identically over $f \in (0, 1)$ and equals the rational-coefficient polynomial of degree at most $\abs{d} + 1$ (strictly $\abs{d} + 1$ whenever $\beta \neq 0$):
+  \begin{equation}\label{eq:Pd-def}
+    P_d(u)
+    := \frac{\phi(f, d)}{1 - \cos(2\pi f)}
+    = -A(u)\,\frac{1 - T_{\abs{d}}(u)}{1 - u}
+    + \sgn(d)\,\frac{1 - \beta}{(1 - \kappa)\gamma}(1 + u)\,U_{\abs{d}-1}(u),
+  \end{equation}
+  where $A(u) = p(u)(1 - p(u)) - \frac{(1-\beta)^2(1 - u^2)}{(1-\kappa)^2\gamma^2}$ is quadratic in $u$ with leading coefficient $-\frac{4\beta}{(1-\kappa)^2\gamma^2}$. Its continuous limit at $u = 1$ is
+  \begin{equation}\label{eq:Pd-at-1}
+    P_d(1) = \frac{\kappa}{(1-\kappa)^2}\,d^2 + \frac{2(1-\beta)}{(1-\kappa)\gamma}\,d.
+  \end{equation}
+  \item \emph{All-period velocity-energy duality.} For every dimension $d_{\amb} \ge 1$ and every non-constant $K$-periodic orbit~\eqref{eq:fourier-real} ($K \ge 3$), define the normalized discrete velocity-energy spectrum
+  \begin{equation}\label{eq:vel-spec}
+    \tilde{s}_m := \frac{1}{Z}\left(1 - \cos\frac{2\pi m}{K}\right)\norm{\mathbf{c}_m}_2^2 \ge 0,
+    \qquad
+    Z := \sum_{m=1}^{K-1}\left(1 - \cos\frac{2\pi m}{K}\right)\norm{\mathbf{c}_m}_2^2 > 0,
+  \end{equation}
+  so $\sum_{m=1}^{K-1} \tilde{s}_m = 1$. Then for every nonzero signed integer $d \in \Z \setminus \{0\}$,
+  \begin{equation}\label{eq:all-K-duality}
+    \sum_{m=1}^{K-1} \tilde{s}_m P_d\!\left(\cos\frac{2\pi m}{K}\right) \le 0.
+  \end{equation}
+  In particular, if there exist nonnegative weights $\{\lambda_d\}_{0 < \abs{d} \le N}$ (not all zero) such that $P_{\mathrm{tot}}(u) := \sum_{d} \lambda_d P_d(u) \ge 0$ on $[-1, 1]$, then every active mode $\mathbf{c}_m \neq 0$ ($1 \le m \le K-1$) of any non-constant periodic orbit of any period $K \ge 3$ and any dimension $d_{\amb} \ge 1$ must satisfy $P_{\mathrm{tot}}\big(\cos\frac{2\pi m}{K}\big) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Set $\theta := 2\pi f \in (0, 2\pi)$. The identity $\sin(\abs{d}\theta) = \sin\theta\, U_{\abs{d}-1}(\cos\theta)$ holds throughout $(0, 2\pi)$, including the lower semicircle $\theta \in (\pi, 2\pi)$ where $\sin\theta < 0$. Hence
+\[
+  q(f)\sin(d\theta)
+  = \left(\frac{1-\beta}{(1-\kappa)\gamma}\sin\theta\right)\!\Big(\sgn(d)\sin\theta\, U_{\abs{d}-1}(u)\Big)
+  = \sgn(d)\frac{1-\beta}{(1-\kappa)\gamma}(1 - u)(1 + u)U_{\abs{d}-1}(u),
+\]
+canceling the denominator $1 - u$ identically. Since $\cos(\abs{d}\theta) = T_{\abs{d}}(u)$ with $T_{\abs{d}}(1) = 1$, the quotient $(1 - T_{\abs{d}}(u))/(1 - u)$ is a polynomial of degree $\abs{d} - 1$ with leading term $2^{\abs{d}-1}u^{\abs{d}-1}$ and value $T'_{\abs{d}}(1) = d^2$ at $u = 1$. Combining with $\deg A = 2$ (leading coefficient $\frac{(1-\beta)^2 - (1+\beta)^2}{(1-\kappa)^2\gamma^2} = -\frac{4\beta}{(1-\kappa)^2\gamma^2}$) yields~\eqref{eq:Pd-def}, of exact degree $\abs{d} + 1$ when $\beta \neq 0$. Evaluating at $u = 1$ using $p(0) = -\frac{\kappa}{1-\kappa}$, $A(1) = -\frac{\kappa}{(1-\kappa)^2}$, and $U_{\abs{d}-1}(1) = \abs{d}$ gives~\eqref{eq:Pd-at-1}.
+
+(ii) Since the orbit is non-constant, $\mathbf{c}_m \neq 0$ for at least one $m \in \{1,\dots,K-1\}$, so $Z > 0$. Averaging~\eqref{eq:interp-sep} with $(a, b) = (t, t+d)$ over $t \in \Z_K$ telescopes $\sum_{t=0}^{K-1}(\widetilde{D}_{t+d} - \widetilde{D}_t) = 0$ and leaves
+\[
+  0 \ge \frac{1}{K}\sum_{t=0}^{K-1} \Qc(t, t+d) = \sum_{m=1}^{K-1} \norm{\mathbf{c}_m}_2^2\,\phi\!\left(\frac{m}{K}, d\right).
+\]
+Dividing by $Z > 0$ and substituting $\phi(m/K, d) = (1 - \cos\frac{2\pi m}{K})P_d(\cos\frac{2\pi m}{K})$ yields~\eqref{eq:all-K-duality}. Summing~\eqref{eq:all-K-duality} against $\lambda_d \ge 0$ gives $0 \ge \sum_{m=1}^{K-1} \tilde{s}_m P_{\mathrm{tot}}(\cos\frac{2\pi m}{K}) \ge 0$, forcing $P_{\mathrm{tot}}(\cos\frac{2\pi m}{K}) = 0$ whenever $\mathbf{c}_m \neq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ozf-cert}]
+At $P_{\cv} = (\frac{1}{20}, \frac{97}{200}, \frac{261723}{100000})$, $P_{\cv}(u) - \frac{534}{10^9} \in \Q[u]$ is an explicit $11$th-degree rational polynomial satisfying $P_{\cv}(-1) \approx 0.16179 > 0$ and $P_{\cv}(1) \approx 0.24981 > 0$. Exact rational Sturm root counting in \texttt{code/certify\_minimal\_dimension.py} (\texttt{certify\_theorem\_1\_3}) certifies zero real roots of $P_{\cv}(u) - \frac{534}{10^9}$ on $[-1, 1]$, independently cross-checked by $209$ centered $80$-digit \texttt{Decimal} interval sub-boxes in \texttt{code/verify\_cross\_check.py} (\texttt{cross\_check\_cert\_0}). By Theorem~\ref{thm:cheb-reduction}(ii), no non-constant periodic orbit exists for any $K \ge 3$ and any $d_{\amb} \ge 1$.
+\end{proof}
+
+\section{Zero-Sum Loop Elimination, Chirality Duality, and Schur-Complement Rigidity}\label{sec:rigidity}
+
+Theorem~\ref{thm:cheb-reduction}(ii) uses only the zero-order ($t$-averaged) Fourier component of $\Qc(t, t+d)$, which is completely blind to the ambient dimension $d_{\amb}$. To detect dimension obstructions, we must inspect the nonzero harmonic components ($h \not\equiv 0 \pmod K$) without introducing the unknown potential values $\widetilde{D}_t$. The exact mechanism is to sum~\eqref{eq:interp-sep} along a directed loop whose signed integer steps sum to zero in $\Z$.
+
+\begin{lemma}[$\Z$-zero-sum closed loops and real-space chirality duality]\label{lem:zero-sum}
+Let $L = [d_0, d_1, \dots, d_{\ell-1}] \in (\Z \setminus \{0\})^\ell$ satisfy the strict integer zero-sum condition $\sum_{j=0}^{\ell-1} d_j = 0 \in \Z$, and set partial sums $S_0 := 0$, $S_{j+1} := S_j + d_j$ (so $S_\ell = 0$). For any real $K$-periodic heavy-ball orbit~\eqref{eq:fourier-real} in $\R^{d_{\amb}}$ ($K \ge 3$), define the pointwise loop residual
+\begin{equation}\label{eq:gt-loop}
+  g_t^{(L)} := \sum_{j=0}^{\ell-1} \Qc(t + S_j,\; t + S_{j+1}), \qquad t \in \Z_K,
+\end{equation}
+and its discrete Fourier coefficients $\widehat{g}_h^{(L)} := \frac{1}{K}\sum_{t=0}^{K-1} g_t^{(L)} \omega_K^{-h t}$. Let $M_m := M(m/K)$ and denote the standard Hermitian inner product on $\C^{d_{\amb}}$ by $\mathbf{x}^* \mathbf{y} := \sum_{k=1}^{d_{\amb}} \overline{x_k} y_k$. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item \emph{Pointwise nonpositivity and harmonic vanishing.} For every $t \in \Z_K$, the modified potential cancels identically along $L$: $\sum_{j=0}^{\ell-1}(\widetilde{D}_{t+S_{j+1}} - \widetilde{D}_{t+S_j}) = \widetilde{D}_{t+S_\ell} - \widetilde{D}_t = 0$. Consequently, $g_t^{(L)} \le 0$ for all $t \in \Z_K$, and every harmonic satisfies the Herglotz bound
+  \begin{equation}\label{eq:herglotz}
+    \abs{\widehat{g}_h^{(L)}}
+    \le -\widehat{g}_0^{(L)}
+    = -\sum_{j=0}^{\ell-1}\sum_{m=1}^{K-1} \norm{\mathbf{c}_m}_2^2\,\phi\!\left(\frac{m}{K}, d_j\right)
+    \qquad (\forall h \in \Z).
+  \end{equation}
+  In particular, if $-\widehat{g}_0^{(L)} = 0$, then $g_t^{(L)} \equiv 0$ pointwise and $\widehat{g}_h^{(L)} = 0$ for every $h \in \Z$.
+  \item \emph{General-dimension cross-harmonic kernel.} Normalize the orbit mean to $\mathbf{c}_0 = 0$ by translation invariance (Remark~\ref{rem:c0}). For any ordered frequency pair $(m, n) \in \{1,\dots,K-1\}^2$ and single step $(a, a+d)$, define the complex scalar kernel
+  \begin{equation}\label{eq:Kmn-def}
+    \mathcal{K}_{m,n}(a, d)
+    := \frac{1}{2}\Big[\overline{M_m}(1 - M_n)\big(\omega_K^{-n d} - 1\big)
+      + M_n(1 - \overline{M_m})\big(\omega_K^{m d} - 1\big)\Big]\omega_K^{(n-m)(a+d)},
+  \end{equation}
+  and set $\mathcal{K}_{m,n}^{(L)} := \sum_{j=0}^{\ell-1} \mathcal{K}_{m,n}(S_j, d_j)$. Then for every $h \not\equiv 0 \pmod K$,
+  \begin{equation}\label{eq:gh-formula}
+    \widehat{g}_h^{(L)} = \sum_{\substack{1 \le m, n \le K-1 \\ n - m \equiv h \pmod K}} \mathcal{K}_{m,n}^{(L)}\, (\mathbf{c}_m^* \mathbf{c}_n).
+  \end{equation}
+  \item \emph{Exact chirality duality.} For every ordered pair $(m, n)$ and its chiral dual $(K - n,\, K - m)$ (which shares the same frequency difference $(K - m) - (K - n) = n - m$),
+  \begin{equation}\label{eq:chirality}
+    \mathcal{K}_{K-n,\, K-m}(a, d) \equiv \mathcal{K}_{m,n}(a, d) \qquad (\forall a, d \in \Z),
+  \end{equation}
+  and therefore $\mathcal{K}_{K-n,\, K-m}^{(L)} \equiv \mathcal{K}_{m,n}^{(L)}$ for every directed loop $L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Summing~\eqref{eq:interp-sep} along $(t + S_j, t + S_{j+1})$ for $j = 0,\dots,\ell-1$ telescopes the $\widetilde{D}$ terms to zero and yields $g_t^{(L)} \le 0$ for every $t \in \Z_K$. Hence $\abs{\widehat{g}_h^{(L)}} \le \frac{1}{K}\sum_{t=0}^{K-1}(-g_t^{(L)}) = -\widehat{g}_0^{(L)}$.
+
+(ii) Because $u_t, v_t \in \R^{d_{\amb}}$, writing $\ip{u_{t+b}}{v_{t+a} - v_{t+b}}_{\R^{d_{\amb}}} = \frac{1}{2}\big[u_{t+b}^*(v_{t+a} - v_{t+b}) + (v_{t+a} - v_{t+b})^* u_{t+b}\big]$ with $b = a + d$ and substituting the real Fourier expansions $u_t = \sum_{m=1}^{K-1} M_m \mathbf{c}_m \omega_K^{mt}$, $v_t = \sum_{n=1}^{K-1} (1 - M_n)\mathbf{c}_n \omega_K^{nt}$ (using $\mathbf{c}_0 = 0$), the coefficient of $\mathbf{c}_m^* \mathbf{c}_n \omega_K^{(n-m)t}$ from the first half is $\frac{1}{2}\overline{M_m}(1 - M_n)(\omega_K^{n a} - \omega_K^{n b})\omega_K^{-mb} = \frac{1}{2}\overline{M_m}(1-M_n)(\omega_K^{-nd}-1)\omega_K^{(n-m)b}$, and from the second half is $\frac{1}{2}(1 - \overline{M_m})M_n(\omega_K^{-ma} - \omega_K^{-mb})\omega_K^{nb} = \frac{1}{2}M_n(1 - \overline{M_m})(\omega_K^{md}-1)\omega_K^{(n-m)b}$. Summing over $j = 0,\dots,\ell-1$ gives~\eqref{eq:gh-formula}.
+
+(iii) Since $M_{K-k} = \overline{M_k}$ and $\omega_K^{-(K-k)d} = \omega_K^{kd}$, substituting $(m, n) \mapsto (K - n,\, K - m)$ into~\eqref{eq:Kmn-def} swaps the two terms inside the brackets verbatim while leaving the phase factor $\omega_K^{(n-m)(a+d)}$ unchanged.
+\end{proof}
+
+\begin{remark}[Translation invariance and $\mathbf{c}_0 = 0$]\label{rem:c0}
+As noted in the proof of Lemma~\ref{lem:zero-sum}(ii), translating coordinates via $\tilde{z}_t := z_t - \mathbf{c}_0$ and $\tilde{f}(x) := f(x + \mathbf{c}_0) \in \F_{\kappa,1}(\R^{d_{\amb}})$ preserves the heavy-ball iteration~\eqref{eq:hb-iter}, the period $K$, and the ambient dimension $d_{\amb}$ while setting the mean component $\mathbf{c}_0 = 0$. Throughout Sections~\ref{sec:rigidity}--\ref{sec:5d6d}, we enforce this harmless normalization $\mathbf{c}_0 = 0$.
+\end{remark}
+
+We now prove the central linear-algebraic bridge from zero-sum loop constraints to sharp Euclidean dimension lower bounds. For a real periodic orbit~\eqref{eq:fourier-real} supported on $r$ distinct conjugate frequency pairs $\{m_j, K - m_j\}_{j=1}^r$ ($1 \le m_1 < \dots < m_r < K/2$, with $\mathbf{c}_{K-m_j} = \overline{\mathbf{c}_{m_j}}$ and $\mathbf{c}_{m_j} \neq 0$), normalize the active Fourier vectors into unit vectors
+\begin{equation}\label{eq:U-HS}
+  \mathbf{u}_j := \frac{\mathbf{c}_{m_j}}{\norm{\mathbf{c}_{m_j}}_2} \in \C^{d_{\amb}},
+  \qquad
+  U := [\mathbf{u}_1, \dots, \mathbf{u}_r] \in \C^{d_{\amb} \times r},
+  \qquad
+  H := U^* U,
+  \qquad
+  S := U^\top U.
+\end{equation}
+Here $H \in \C^{r \times r}$ is Hermitian with unit diagonal ($H_{jj} = 1$) and $S \in \C^{r \times r}$ is complex symmetric ($S^\top = S$). Notice how the real-trajectory inner products appearing in~\eqref{eq:gh-formula} map directly onto the entries of $H$ and $S$:
+\begin{equation}\label{eq:gram-dictionary}
+  \mathbf{u}_{j}^* \mathbf{u}_{k} = H_{jk},
+  \qquad
+  \mathbf{u}_{K-k}^* \mathbf{u}_{K-j} = \overline{\mathbf{u}_k}^* \overline{\mathbf{u}_j} = \mathbf{u}_j^* \mathbf{u}_k = H_{jk},
+  \qquad
+  \mathbf{u}_{K-j}^* \mathbf{u}_k = \mathbf{u}_j^\top \mathbf{u}_k = S_{jk},
+  \qquad
+  \mathbf{u}_j^* \mathbf{u}_{K-k} = \overline{S_{jk}},
+\end{equation}
+where we abbreviate $\mathbf{u}_{K-j} := \overline{\mathbf{u}_j}$.
+
+\begin{theorem}[Schur-complement dimension rigidity]\label{thm:schur-rigidity}
+Let $U = [\mathbf{u}_1,\dots,\mathbf{u}_r] \in \C^{d_{\amb} \times r}$ be the normalized Fourier-mode matrix~\eqref{eq:U-HS} of a real $K$-periodic orbit supported on $r$ conjugate frequency pairs $\{m_j, K - m_j\}_{j=1}^r$ ($1 \le m_1 < \dots < m_r < K/2$).
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em]
+  \item If $H = U^* U = I_r$, then $I_r - S^* S \succeq 0$ (equivalently $\norm{S}_{\op} \le 1$) and
+  \begin{equation}\label{eq:schur-rank}
+    d_{\amb} \ge r + \rank\!\big(I_r - S^* S\big).
+  \end{equation}
+  \item In particular, if $H = I_r$ and $\norm{S}_{\op} < 1$, then $I_r - S^* S \succ 0$ has full rank $r$, forcing $d_{\amb} \ge 2r$.
+  \item If $H = I_r$ and $S = 0$, then the $2r$ real vectors $\{\RePart(\mathbf{u}_j),\, \ImPart(\mathbf{u}_j)\}_{j=1}^r \subset \R^{d_{\amb}}$ are pairwise orthogonal with common Euclidean norm $1/\sqrt{2}$, forming a rigid orthogonal $2r$-frame in $\R^{d_{\amb}}$ (and again forcing $d_{\amb} \ge 2r$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Consider the $d_{\amb} \times 2r$ complex matrix $M := [U,\, \overline{U}] \in \C^{d_{\amb} \times 2r}$. Because $M$ has $d_{\amb}$ rows, $d_{\amb} \ge \rank(M) = \rank(M^* M)$. Computing the $2r \times 2r$ Hermitian positive semidefinite Gram matrix using $\overline{U}^* \overline{U} = \overline{U^* U} = \overline{H}$ and $\overline{U}^* U = U^\top U = S$ gives
+\[
+  M^* M = \begin{pmatrix} U^* U & U^* \overline{U} \\ \overline{U}^* U & \overline{U}^* \overline{U} \end{pmatrix}
+  = \begin{pmatrix} H & \overline{S} \\ S & \overline{H} \end{pmatrix}.
+\]
+When $H = I_r$, applying block Gaussian elimination (the Schur complement of the top-left block $I_r$) gives
+\[
+  \begin{pmatrix} I_r & 0 \\ -S & I_r \end{pmatrix}
+  \begin{pmatrix} I_r & \overline{S} \\ S & I_r \end{pmatrix}
+  \begin{pmatrix} I_r & -S^* \\ 0 & I_r \end{pmatrix}
+  = \begin{pmatrix} I_r & 0 \\ 0 & I_r - S S^* \end{pmatrix}.
+\]
+Since $S = S^\top$, we have $S S^* = \overline{S^* S}$, which has the same eigenvalues and rank as $I_r - S^* S$. Positivity of $M^* M \succeq 0$ gives $I_r - S^* S \succeq 0$, and rank additivity yields $d_{\amb} \ge \rank(M^* M) = r + \rank(I_r - S^* S)$, proving~(i). Part~(ii) follows immediately because $\norm{S}_{\op} < 1 \iff I_r - S^* S \succ 0 \implies \rank(I_r - S^* S) = r$. For~(iii), write $\mathbf{u}_j = \mathbf{a}_j + \mathrm{i}\mathbf{b}_j$ with $\mathbf{a}_j, \mathbf{b}_j \in \R^{d_{\amb}}$; then $H_{jk} = (\mathbf{a}_j^\top \mathbf{a}_k + \mathbf{b}_j^\top \mathbf{b}_k) + \mathrm{i}(\mathbf{a}_j^\top \mathbf{b}_k - \mathbf{b}_j^\top \mathbf{a}_k)$ and $S_{jk} = (\mathbf{a}_j^\top \mathbf{a}_k - \mathbf{b}_j^\top \mathbf{b}_k) + \mathrm{i}(\mathbf{a}_j^\top \mathbf{b}_k + \mathbf{b}_j^\top \mathbf{a}_k)$, so $H = I_r$ and $S = 0$ hold if and only if $\mathbf{a}_j^\top \mathbf{a}_k = \mathbf{b}_j^\top \mathbf{b}_k = \frac{1}{2}\delta_{jk}$ and $\mathbf{a}_j^\top \mathbf{b}_k = 0$ for all $j, k$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main-3d4d}: Sharp 3D vs.\ 4D Separation at \texorpdfstring{$P_{\alg}$}{P\_alg}}\label{sec:3d4d}
+
+We now apply Theorems~\ref{thm:cheb-reduction} and~\ref{thm:schur-rigidity} together with Lemma~\ref{lem:zero-sum} to prove Theorem~\ref{thm:main-3d4d}. All numerical enclosures quoted below are certified by exact rational interval arithmetic in \texttt{code/\allowbreak certify\_minimal\_dimension.py} (via \texttt{certify\_main\_theorem\_A}) and cross-checked in \texttt{code/\allowbreak verify\_\allowbreak cross\_check.py} (via \texttt{cross\_check\_cert\_1}).
+
+\subsection{Algebraic bifurcation point \texorpdfstring{$P_{\alg}$}{P\_alg} and 4D \texorpdfstring{$10$}{10}-cycle existence}\label{subsec:3d4d-exist}
+
+Fix $(\kappa, \beta) = (\frac{1}{20}, \frac{97}{200})$, and consider the two cosine frequencies $u_2 := \cos\frac{4\pi}{10} = \frac{\sqrt{5}-1}{4}$ and $u_3 := \cos\frac{6\pi}{10} = -u_2$, which satisfy $u_2^2 = u_3^2 = \frac{3 - \sqrt{5}}{8}$. Clearing denominators in the $2 \times 2$ active-lag determinant $P_{+1}(u_2; g) P_{-3}(u_3; g) - P_{+1}(u_3; g) P_{-3}(u_2; g) = 0$ yields the algebraic equation $A_4(g) + \sqrt{5}\, B_4(g) = 0$, where
+\begin{equation}\label{eq:A4B4}
+\begin{aligned}
+  A_4(g) &:= 2000000 g^4 - 144310000 g^3 + 1573416900 g^2 - 2977927760 g - 940900000, \\
+  B_4(g) &:= -2000000 g^4 + 124740000 g^3 - 1552885450 g^2 + 4039678895 g - 1876709281.
+\end{aligned}
+\end{equation}
+The eliminated integer polynomial $M_8(g) := A_4(g)^2 - 5 B_4(g)^2 \in \Z[g]$ is certified by exact rational Sturm counting to have a \emph{unique} real root in $[\frac{261}{100}, \frac{262}{100}]$. Bisection of $A_4(g) + \sqrt{5}\, B_4(g)$ with exact rational intervals encloses this root $g_{10}$ to width $< 7.70 \times 10^{-36}$ around $2.617234158447036$, and directly verifies that $P_{+1}(u_2; g) P_{-3}(u_3; g) - P_{+1}(u_3; g) P_{-3}(u_2; g)$ strictly changes sign across this bracket. Clearly $g_{10} < 2(1 + \beta) = \frac{297}{100}$, so $P_{\alg} = (\frac{1}{20}, \frac{97}{200}, g_{10}) \in \Omega_{\cv}(\Qc_{\kappa,1})$.
+
+At $g = g_{10}$, exact interval arithmetic verifies $\phi(2/10, 1) > 0 > \phi(3/10, 1)$ and uniquely determines the positive mixing weights
+\[
+  s_2^* := \frac{-\phi(3/10, 1)}{\phi(2/10, 1) - \phi(3/10, 1)} \approx 0.2702458390,
+  \qquad
+  s_3^* := 1 - s_2^* \approx 0.7297541610.
+\]
+By construction of $g_{10}$, $s_2^*\phi(2/10, \Delta) + s_3^*\phi(3/10, \Delta) = 0$ identically at $\Delta \in \{1, 7\}$ (since $7 \equiv -3 \pmod{10}$), while rigorous interval evaluation certifies $s_2^*\phi(2/10, \Delta) + s_3^*\phi(3/10, \Delta) < -0.0296 < 0$ for all seven remaining lags $\Delta \in \{2, 3, 4, 5, 6, 8, 9\}$. Placing the two modes in orthogonal planes of $\R^4 \cong \C^2$ via $z_t = \big(\sqrt{s_2^*}\,\omega_{10}^{2t},\, \sqrt{s_3^*}\,\omega_{10}^{3t}\big)$ with $\widetilde{D}_t \equiv 0$ (i.e., constant $f_t = \frac{\kappa}{2}\norm{z_t}_2^2 + \frac{1-\kappa}{2}\norm{u_t}_2^2$) satisfies all $100$ Taylor--Hendrickx--Glineur inequalities~\eqref{eq:thg-interp} (independently verified on explicit real coordinates in \texttt{verify\_cross\_check.py}, with maximum non-active value $\le -2.82 \times 10^{-2}$). Thus $P_{\alg} \in \Omega_{10\text{-cycle}}^{(4)}$, proving Theorem~\ref{thm:main-3d4d}(i).
+
+\subsection{All-period collapse via an 11th-degree bilateral Chebyshev certificate}\label{subsec:3d4d-collapse}
+
+Consider the $4$-lag bilateral polynomial $P_{\mathrm{tot}}(u) := \sum_{d \in \{-9,-3,1,10\}} \lambda_d P_d(u)$ of degree $11$. Because $-9 \equiv +1 \pmod{10}$ and $+10 \equiv 0 \pmod{10}$, we have $P_{+10}(\pm u_2) = 0$ and $P_{-9}(\pm u_2) = P_{+1}(\pm u_2)$ identically. Since $P_{+1}(u_2) > 0$ and the active determinant vanishes at $g_{10}$, the single value equation $P_{\mathrm{tot}}(u_2) = 0$ automatically implies $P_{\mathrm{tot}}(u_3) = 0$. Setting $\lambda_{+1} = 1$ and solving the $3 \times 3$ linear system $P_{\mathrm{tot}}(u_2) = P'_{\mathrm{tot}}(u_2) = P'_{\mathrm{tot}}(u_3) = 0$ by rigorous interval Gaussian elimination certifies nonsingularity and yields unique strictly positive normalized weights
+\[
+  (\lambda_{-9}^*,\; \lambda_{-3}^*,\; \lambda_{+1}^*,\; \lambda_{+10}^*)
+  \approx (0.0026703838,\; 0.1920130243,\; 0.8039659706,\; 0.0013506213) > 0.
+\]
+Consequently, $P_{\mathrm{tot}}(u)$ is algebraically divisible by $D_4(u) := \big(u^2 - \frac{3 - \sqrt{5}}{8}\big)^2$, leaving a degree-$7$ quotient $R_7(u)$:
+\begin{equation}\label{eq:Ptot-10}
+  P_{\mathrm{tot}}(u) = \left(u^2 - \frac{3 - \sqrt{5}}{8}\right)^2 R_7(u).
+\end{equation}
+Exact interval top-down polynomial division verifies that all remainder intervals enclose $0$, and replacing the interval coefficients of $R_7$ by a rational midpoint polynomial minus the $\ell^1$ perturbation $\Delta_{R_7} \approx 1.73 \times 10^{-6}$ produces an exact polynomial $R_{7,\mathrm{low}} \in \Q[u]$ certified by Sturm's theorem to satisfy $R_7(u) \ge R_{7,\mathrm{low}}(u) > 0$ for all $u \in [-1, 1]$ (in fact $\min_{[-1,1]} R_7 \approx 0.0319185$).
+
+Now let $\{z_t\} \subset \R^{d_{\amb}}$ be \emph{any} non-constant $K$-periodic heavy-ball orbit at $P_{\alg}$, with arbitrary $d_{\amb} \ge 1$ and arbitrary $K \ge 3$. By Theorem~\ref{thm:cheb-reduction}(ii) and~\eqref{eq:Ptot-10}, every active frequency $m/K$ ($1 \le m \le K - 1$, $\mathbf{c}_m \neq 0$) must satisfy $\cos(2\pi m/K) \in \{+u_2, -u_2\}$, i.e., $m/K \in \{\frac{2}{10}, \frac{3}{10}, \frac{7}{10}, \frac{8}{10}\}$. Thus $z_{t+10} = z_t$ identically, so the orbit is $10$-periodic with active Fourier modes contained in $\{2, 3, 7, 8\}$. Moreover, because all four weights $\lambda_d^*$ are strictly positive, equality in~\eqref{eq:all-K-duality} forces $\sum_{m \in \{2,3\}} (\norm{\mathbf{c}_m}_2^2 + \norm{\mathbf{c}_{10-m}}_2^2)\phi(m/10, d) = 0$ for $d \in \{+1, -3\}$. Since $\phi(2/10, 1) > 0 > \phi(3/10, 1)$, neither single frequency can survive alone (proving $P_{\alg} \notin \Omega_{\aug\text{-}\circ}$, i.e., Theorem~\ref{thm:main-3d4d}(ii), and ruling out period $K = 5$), and normalizing total energy $\sum_{m \in \{2,3,7,8\}} \norm{\mathbf{c}_m}_2^2 = 1$ uniquely locks
+\begin{equation}\label{eq:energy-lock-10}
+  \norm{\mathbf{c}_2}_2^2 = \norm{\mathbf{c}_8}_2^2 = \frac{s_2^*}{2},
+  \qquad
+  \norm{\mathbf{c}_3}_2^2 = \norm{\mathbf{c}_7}_2^2 = \frac{s_3^*}{2}.
+\end{equation}
+
+\subsection{Single-loop Schur-complement exclusion of \texorpdfstring{$\R^3$}{R3}}\label{subsec:3d4d-rigidity}
+
+Set $\mathbf{u}_2 := \mathbf{c}_2 / \sqrt{s_2^*/2}$ and $\mathbf{u}_3 := \mathbf{c}_3 / \sqrt{s_3^*/2}$ in $\C^{d_{\amb}}$, forming $U = [\mathbf{u}_2, \mathbf{u}_3] \in \C^{d_{\amb} \times 2}$, $H = U^* U$, and
+\[
+  S := U^\top U = \begin{pmatrix} x & w_c \\ w_c & y \end{pmatrix},
+  \qquad
+  x := \mathbf{u}_2^\top \mathbf{u}_2,\quad y := \mathbf{u}_3^\top \mathbf{u}_3,\quad w_c := \mathbf{u}_2^\top \mathbf{u}_3.
+\]
+All pairwise differences $h \equiv (n - m) \pmod{10}$ among $\{2, 3, 7, 8\}$ lie in $\{0, 1, 4, 5, 6, 9\}$ (the harmonics $h \in \{2, 3, 7, 8\}$ are absent identically). Using~\eqref{eq:gram-dictionary} and chirality duality~\eqref{eq:chirality}, for \emph{any} $\Z$-zero-sum loop $L$ the harmonics $h = 1, 4, 5$ of $g_t^{(L)}$ take the exact form
+\begin{align}
+  \widehat{g}_1^{(L)} &= \sqrt{s_2^* s_3^*}\,\mathcal{K}_{2,3}^{(L)}\, (\mathbf{u}_2^* \mathbf{u}_3), \label{eq:10-h1}\\
+  \widehat{g}_4^{(L)} &= \frac{s_2^*}{2}\mathcal{K}_{8,2}^{(L)}\, x + \frac{s_3^*}{2}\mathcal{K}_{3,7}^{(L)}\, \overline{y}, \label{eq:10-h4}\\
+  \widehat{g}_5^{(L)} &= \sqrt{s_2^* s_3^*}\,\RePart\!\big(\alpha_5^{(L)}\, \overline{w_c}\big),
+  \qquad \alpha_5^{(L)} := 2\mathcal{K}_{2,7}^{(L)}, \label{eq:10-h5}
+\end{align}
+where in~\eqref{eq:10-h1} the chiral pair $(2,3), (7,8)$ combines via $\mathcal{K}_{7,8}^{(L)} = \mathcal{K}_{2,3}^{(L)}$, and in~\eqref{eq:10-h5} the four $h = 5$ pairs $\{(2,7), (3,8), (7,2), (8,3)\}$ collapse by chirality ($\mathcal{K}_{3,8}^{(L)} = \mathcal{K}_{2,7}^{(L)}$) and conjugate symmetry ($\omega_{10}^{5 b} = (-1)^b \in \R$).
+
+\emph{Step 1: Active loop $L_A = [+1, +1, +1, -3]$.} Because $L_A$ uses only the active lags $+1$ and $-3$, we have $-\widehat{g}_0^{(L_A)} = 0$, so Lemma~\ref{lem:zero-sum}(i) gives $\widehat{g}_h^{(L_A)} = 0$ for all $h$. Rigorous interval arithmetic certifies (Table~\ref{tab:cert-3d4d}) that $\mathcal{K}_{2,3}^{(L_A)}$, $\mathcal{K}_{8,2}^{(L_A)}$, $\mathcal{K}_{3,7}^{(L_A)}$, and $\alpha_5^{(L_A)}$ are all strictly nonzero. Hence:
+\begin{itemize}[leftmargin=2em, itemsep=1pt, topsep=2pt]
+  \item \eqref{eq:10-h1} forces $\mathbf{u}_2^* \mathbf{u}_3 = 0$, i.e., $H = U^* U = I_2$;
+  \item \eqref{eq:10-h4} forces $x = k_{xy}\,\overline{y}$, where $k_{xy} := -\frac{\mathcal{K}_{3,7}^{(L_A)}}{\mathcal{K}_{8,2}^{(L_A)}}\frac{s_3^*}{s_2^*}$ has certified modulus $\abs{k_{xy}} \approx 1.111542 > 1$;
+  \item \eqref{eq:10-h5} forces $\alpha_5^{(L_A)}\overline{w_c} \in \mathrm{i}\R$, so $w_c = t\, u_\alpha$ for a real scalar $t \in \R$, where $u_\alpha := \mathrm{i}\alpha_5^{(L_A)}/\abs{\alpha_5^{(L_A)}}$.
+\end{itemize}
+
+\emph{Step 2: Single $2$-step loop $L = [+1, -1]$.} Because $\mathbf{u}_2^* \mathbf{u}_3 = 0$ eliminates $h \in \{1, 9\}$ for \emph{every} loop, the pointwise residual of $L = [+1, -1]$ contains only $h \in \{0, 4, 5, 6\}$:
+\begin{equation}\label{eq:L11-exact}
+  0 \ge g_t^{(L)}
+  = \widehat{g}_0^{(L)} + 2\RePart\!\big(c_y \overline{y}\,\omega_{10}^{4t}\big) + c_t\, t\, (-1)^t
+  \qquad (\forall t \in \Z_{10}),
+\end{equation}
+where $c_y := \frac{s_2^*}{2}\mathcal{K}_{8,2}^{(L)} k_{xy} + \frac{s_3^*}{2}\mathcal{K}_{3,7}^{(L)}$ and $c_t := \sqrt{s_2^* s_3^*}\,\RePart\!\big(\alpha_5^{(L)}\overline{u_\alpha}\big) \in \R$. Crucially, as $t$ ranges over the five even indices $\{0,2,4,6,8\}$ (where $(-1)^t = +1$) or over the five odd indices $\{1,3,5,7,9\}$ (where $(-1)^t = -1$), the fifth-root phase $\omega_{10}^{4t} = e^{4\pi\mathrm{i} t/5}$ sweeps out the \emph{exact same} set of all five $5$th roots of unity. Choosing the parity class on which $c_t\, t\, (-1)^t = +\abs{c_t}\abs{t}$ and picking the residue $t$ in that class maximizing $\RePart(c_y \overline{y}\, \omega_{10}^{4t}) \ge \abs{c_y}\abs{y}\cos\frac{\pi}{5}$ yields the simultaneous linear inequality
+\begin{equation}\label{eq:L11-lin}
+  A_{11}\abs{y} + B_{11}\abs{t} \le -\widehat{g}_0^{(L)},
+  \qquad
+  A_{11} := 2\abs{c_y}\cos\frac{\pi}{5},
+  \qquad
+  B_{11} := \abs{c_t}.
+\end{equation}
+Splitting $S = \diag(x, y) + w_c\big(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\big)$ and using $\abs{x} = \abs{k_{xy}}\abs{y} > \abs{y}$, the operator-norm triangle inequality gives
+\begin{equation}\label{eq:S-bound-10}
+  \norm{S}_{\op}
+  \le \max(\abs{x}, \abs{y}) + \abs{w_c}
+  = \abs{k_{xy}}\abs{y} + \abs{t}
+  \le \max\!\left(\frac{\abs{k_{xy}}}{A_{11}},\; \frac{1}{B_{11}}\right)\big(-\widehat{g}_0^{(L)}\big).
+\end{equation}
+Substituting the certified exact rational intervals from Table~\ref{tab:cert-3d4d} yields $\norm{S}_{\op} \le 0.8618495485 < 1$. By Theorem~\ref{thm:schur-rigidity}(ii), $d_{\amb} \ge 4$. This proves Theorem~\ref{thm:main-3d4d}(iii) and completes the proof of Theorem~\ref{thm:main-3d4d}.\hfill$\square$
+
+\begin{table}[!ht]
+\centering
+\caption{Certified exact rational interval values for Theorem~\ref{thm:main-3d4d} at $P_{\alg} = (\frac{1}{20}, \frac{97}{200}, g_{10})$ (from \texttt{logs/certify\_exact\_fraction.log}; all intervals have width $< 10^{-33}$).}
+\label{tab:cert-3d4d}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Certified Value} & \textbf{Role in Proof} \\
+\midrule
+$g_{10}$ & $2.617234158447036 \pm 10^{-35}$ & Unique root of $M_8$ in $[2.61, 2.62]$ (Sturm + IVT) \\
+$(s_2^*,\; s_3^*)$ & $(0.27024584,\; 0.72975416)$ & Unique $10$-cycle weights; $7$ non-active lags $< -0.0296$ \\
+$\Delta_{R_7}$ & $1.73 \times 10^{-6}$ & Sturm proves $R_7(u) \ge R_{7,\mathrm{low}}(u) > 0$ on $[-1, 1]$ \\
+$\abs{\mathcal{K}_{2,3}^{(L_A)}}$ & $0.892269 \pm 10^{-34}$ & Strictly $> 0 \implies H = U^* U = I_2$ \\
+$\abs{k_{xy}}$ & $1.111542 \pm 10^{-33}$ & From $h = 4$ on $L_A$: $\abs{x} = \abs{k_{xy}}\abs{y} > \abs{y}$ \\
+$(A_{11},\; B_{11},\; -\widehat{g}_0^{([1,-1])})$ & $(0.483257,\; 0.461130,\; 0.374700)$ & Simultaneous bound $A_{11}\abs{y} + B_{11}\abs{t} \le -\widehat{g}_0$ \\
+$\norm{S}_{\op}$ upper bound & $\le 0.8618495485 < 1$ & Theorem~\ref{thm:schur-rigidity}(ii) $\implies d_{\amb} \ge 4$ ($\R^3$ impossible) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:main-5d6d}: Sharp 5D vs.\ 6D Separation at \texorpdfstring{$P_{21}$}{P\_21}}\label{sec:5d6d}
+
+We now prove Theorem~\ref{thm:main-5d6d}. Every numerical enclosure below is certified by exact rational intervals and rational Sturm sequences in \texttt{code/certify\_minimal\_dimension.py} (\texttt{certify\_main\_theorem\_B}) and independently cross-checked in \texttt{code/verify\_cross\_check.py} (\texttt{cross\_check\_cert\_2}).
+
+\subsection{Three-frequency \texorpdfstring{$21$}{21}-cycle threshold point and 6D realization}\label{subsec:5d6d-exist}
+
+Fix $(\beta, \gamma) = (\frac{769}{1250}, \frac{89631}{40000}) = (0.6152, 2.240775)$ (matching the second mixed-spectrum plateau of~\cite[Theorem~3.17 and Table~2]{PVT2026}), set $K = 21$, and let $u_m := \cos\frac{2\pi m}{21}$ for $m \in \{3, 4, 5\}$. Define the $3 \times 3$ active-lag matrix $M_3(\kappa) := \big(\phi(m/21, d; \kappa)\big)_{d \in \{1, 9, -4\},\, m \in \{3, 4, 5\}}$ and its determinant
+\begin{equation}\label{eq:det21}
+  F_{21}(\kappa) := \det M_3(\kappa).
+\end{equation}
+Exact rational interval bisection of $F_{21}(\kappa)$ on $[\frac{936}{100000}, \frac{937}{100000}]$ certifies a strict sign change and encloses an exact root $\kappa_{21}$ to width $< 2.47 \times 10^{-37}$ around $0.009362812665754$ ($\kappa_{21}^{-1} \approx 106.8055119438$). Since $\kappa_{21} \in (0, 1)$, $\beta \in (-1, 1)$, and $\gamma = 2.240775 < 2(1+\beta) = 3.2304$, we have $P_{21} \in \Omega_{\cv}(\Qc_{\kappa,1})$.
+
+Interval Gaussian elimination on the top-left $2 \times 2$ submatrix of $M_3(\kappa_{21})$ (rows $d \in \{1, 9\}$, columns $m \in \{3, 4\}$) certifies that its determinant is strictly nonzero. Hence $\rank(M_3(\kappa_{21})) = 2$, and the nullspace of $M_3(\kappa_{21})$ is one-dimensional, spanned by the unique positive normalized spectrum
+\[
+  (s_3^*,\; s_4^*,\; s_5^*) \approx (0.10711573,\; 0.09532658,\; 0.79755769) > 0.
+\]
+By construction, $\sum_{m \in \{3,4,5\}} s_m^* \phi(m/21, \Delta; \kappa_{21}) = 0$ identically at $\Delta \in \{1, 9, 17\}$ (where $17 \equiv -4 \pmod{21}$), while rigorous interval evaluation certifies $\sum_{m \in \{3,4,5\}} s_m^* \phi(m/21, \Delta; \kappa_{21}) < 0$ for all $17$ remaining lags $\Delta \in \{1,\dots,20\} \setminus \{1, 9, 17\}$. Realizing the three modes in orthogonal planes of $\R^6 \cong \C^3$ via $z_t = \big(\sqrt{s_3^*}\omega_{21}^{3t},\, \sqrt{s_4^*}\omega_{21}^{4t},\, \sqrt{s_5^*}\omega_{21}^{5t}\big)$ with $\widetilde{D}_t \equiv 0$ satisfies all $441$ Taylor--Hendrickx--Glineur inequalities~\eqref{eq:thg-interp} (independently verified directly on explicit $\R^6$ coordinates in \texttt{verify\_cross\_check.py}, with maximum non-active value $\le -7.24 \times 10^{-3}$). This proves Theorem~\ref{thm:main-5d6d}(i).
+
+\subsection{All-period collapse via a 26th-degree 6-lag bilateral polynomial}\label{subsec:5d6d-collapse}
+
+To collapse \emph{every} period $K \ge 3$ and every dimension $d_{\amb} \ge 1$ onto $\{3, 4, 5\}/21$ in a self-contained manner (without appealing to the boundary regularity theory of~\cite{PVT2026}), select the six signed lags
+\[
+  \mathcal{L}_{21} := \{-25,\; -12,\; -4,\; +1,\; +9,\; +21\},
+\]
+which satisfy $-25 \equiv -4$, $-12 \equiv +9$, and $+21 \equiv 0 \pmod{21}$. Thus for each $m \in \{3, 4, 5\}$, $P_{+21}(u_m) = 0$, $P_{-25}(u_m) = P_{-4}(u_m)$, and $P_{-12}(u_m) = P_{+9}(u_m)$ identically. Consider $P_{\mathrm{tot}}(u) := \sum_{d \in \mathcal{L}_{21}} \lambda_d P_d(u)$ (degree $26$). Because $\det M_3(\kappa_{21}) = 0$ and the $(m \in \{3,4\}) \times (d \in \{1,9\})$ minor is strictly nonzero (which equally certifies linear independence of rows $m = 3, 4$ of $(P_d(u_m))$ since $1 - u_m > 0$), the two value equations $P_{\mathrm{tot}}(u_3) = P_{\mathrm{tot}}(u_4) = 0$ automatically enforce $P_{\mathrm{tot}}(u_5) = 0$.
+
+Fixing $\lambda_{+1} = 1$ and solving the $5 \times 5$ tangency system $P_{\mathrm{tot}}(u_3) = P_{\mathrm{tot}}(u_4) = P'_{\mathrm{tot}}(u_3) = P'_{\mathrm{tot}}(u_4) = P'_{\mathrm{tot}}(u_5) = 0$ via rigorous interval Gaussian elimination certifies nonsingularity and yields unique strictly positive normalized weights
+\begin{align*}
+  (\lambda_{-25}^*,\; \lambda_{-12}^*,\; \lambda_{-4}^*) &\approx (0.00005340,\; 0.00384875,\; 0.12287050), \\
+  (\lambda_{+1}^*,\; \lambda_{+9}^*,\; \lambda_{+21}^*) &\approx (0.87038167,\; 0.00279680,\; 0.00004889),
+\end{align*}
+all strictly positive.
+Hence $P_{\mathrm{tot}}(u)$ is algebraically divisible by $D_6(u) := \prod_{m \in \{3,4,5\}} (u - u_m)^2$:
+\begin{equation}\label{eq:Ptot-21}
+  P_{\mathrm{tot}}(u) = \prod_{m \in \{3, 4, 5\}} \left(u - \cos\frac{2\pi m}{21}\right)^2 R_{20}(u).
+\end{equation}
+Exact interval top-down polynomial division verifies that all six remainder intervals enclose $0$, and rounding the midpoint coefficients of $R_{20}$ to denominator $10^4$ minus $\Delta_{R_{20}} \approx 4.36 \times 10^{-4}$ yields an exact polynomial $R_{20,\mathrm{low}} \in \Q[u]$ certified by Sturm's theorem to satisfy $R_{20}(u) \ge R_{20,\mathrm{low}}(u) > 0$ on all of $[-1, 1]$ (in fact $\min_{[-1,1]} R_{20} \approx 0.099185$).
+
+Therefore, by Theorem~\ref{thm:cheb-reduction}(ii), every non-constant periodic orbit of any period $K \ge 3$ in any dimension $d_{\amb} \ge 1$ at $P_{21}$ can only activate frequencies $m/K \in \{\frac{3}{21}, \frac{4}{21}, \frac{5}{21}, \frac{16}{21}, \frac{17}{21}, \frac{18}{21}\}$, so $z_{t+21} = z_t$. Because all six weights $\lambda_d^*$ are strictly positive, equality in~\eqref{eq:all-K-duality} forces the vector of folded mode energies to lie in $\ker M_3(\kappa_{21})$. Since $\rank(M_3(\kappa_{21})) = 2$ and $s^* > 0$, all three frequency pairs must be active (ruling out periods $K = 3$ and $K = 7$, so the minimal period is $K = 21$), and normalizing $\sum_{m} \norm{\mathbf{c}_m}_2^2 = 1$ uniquely locks $\norm{\mathbf{c}_m}_2^2 = \norm{\mathbf{c}_{21-m}}_2^2 = s_m^*/2$ for $m \in \{3, 4, 5\}$.
+
+\subsection{Pure equality rigidity via two active zero-sum loops}\label{subsec:5d6d-rigidity}
+
+Set $\mathbf{u}_m := \mathbf{c}_m / \sqrt{s_m^*/2}$ for $m \in \{3, 4, 5\}$, forming $U = [\mathbf{u}_3, \mathbf{u}_4, \mathbf{u}_5] \in \C^{d_{\amb} \times 3}$, $H = U^* U \in \C^{3\times 3}$, and $S = U^\top U \in \C^{3\times 3}$. Using only the active signed lags $\{+1, +9, -4\}$, form two $\Z$-zero-sum directed closed loops:
+\begin{equation}\label{eq:L1L2-21}
+  L_1 := [+1, +1, +1, +1, -4],
+  \qquad
+  L_2 := [+9, -4, -4, -4, +1, +1, +1].
+\end{equation}
+Because every step in $L_1$ and $L_2$ is an active lag ($\sum_{m} s_m^* \phi(m/21, d) = 0$), both loops satisfy $-\widehat{g}_0^{(L_1)} = -\widehat{g}_0^{(L_2)} = 0$, so Lemma~\ref{lem:zero-sum}(i) yields $\widehat{g}_h^{(L_1)} = \widehat{g}_h^{(L_2)} = 0$ for \emph{every} harmonic $h \in \Z$.
+
+Partition all $30$ ordered pairs $(m, n)$ ($m \neq n$) in $\{3, 4, 5, 16, 17, 18\}$ by $h \equiv (n - m) \pmod{21}$. By symmetry under $h \leftrightarrow 21 - h$, it suffices to examine the $15$ ordered pairs with $1 \le h \le 10$, which fall cleanly into seven harmonic blocks:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em, itemsep=1pt, topsep=2pt]
+  \item \emph{Five single-unknown harmonics ($h = 2, 6, 7, 9, 10$) on $L_1$.} By~\eqref{eq:gram-dictionary} and chirality duality~\eqref{eq:chirality}, each of these five harmonics isolates a single entry of $H$ or $S$:
+  \begin{align*}
+    \widehat{g}_2^{(L_1)} &= \sqrt{s_3^* s_5^*}\,\mathcal{K}_{3,5}^{(L_1)}\, (\mathbf{u}_3^* \mathbf{u}_5) = 0, &
+    \widehat{g}_6^{(L_1)} &= \frac{s_3^*}{2}\,\mathcal{K}_{18,3}^{(L_1)}\, (\mathbf{u}_3^\top \mathbf{u}_3) = 0, \\
+    \widehat{g}_7^{(L_1)} &= \sqrt{s_3^* s_4^*}\,\mathcal{K}_{17,3}^{(L_1)}\, (\mathbf{u}_3^\top \mathbf{u}_4) = 0, &
+    \widehat{g}_9^{(L_1)} &= \sqrt{s_4^* s_5^*}\,\mathcal{K}_{16,4}^{(L_1)}\, (\mathbf{u}_4^\top \mathbf{u}_5) = 0, \\
+    \widehat{g}_{10}^{(L_1)} &= \frac{s_5^*}{2}\,\mathcal{K}_{16,5}^{(L_1)}\, (\mathbf{u}_5^\top \mathbf{u}_5) = 0. &
+  \end{align*}
+  Rigorous interval arithmetic certifies that all five loop kernels on $L_1$ are strictly nonzero (Table~\ref{tab:cert-5d6d}), immediately forcing $H_{35} = S_{33} = S_{34} = S_{45} = S_{55} = 0$.
+  \item \emph{Two double-unknown harmonics ($h = 1, 8$) on $(L_1, L_2)$.} At $h = 1$, the four pairs $(3,4)$, $(17,18)$, $(4,5)$, and $(16,17)$ collapse by chirality duality into the $2 \times 2$ homogeneous system
+  \[
+    M_{h=1} \begin{pmatrix} \sqrt{s_3^* s_4^*}\, H_{34} \\ \sqrt{s_4^* s_5^*}\, H_{45} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix},
+    \qquad
+    M_{h=1} := \begin{pmatrix} \mathcal{K}_{3,4}^{(L_1)} & \mathcal{K}_{4,5}^{(L_1)} \\ \mathcal{K}_{3,4}^{(L_2)} & \mathcal{K}_{4,5}^{(L_2)} \end{pmatrix}.
+  \]
+  At $h = 8$, the three pairs $\{(16,3), (18,5), (17,4)\}$ (with $(16,3)$ and $(18,5)$ chiral duals giving $2\mathcal{K}_{16,3}^{(L)}$, and $(17,4)$ self-dual) yield the $2 \times 2$ homogeneous system
+  \[
+    M_{h=8} \begin{pmatrix} \frac{1}{2}\sqrt{s_3^* s_5^*}\, S_{35} \\ \frac{1}{2} s_4^*\, S_{44} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix},
+    \qquad
+    M_{h=8} := \begin{pmatrix} 2\mathcal{K}_{16,3}^{(L_1)} & \mathcal{K}_{17,4}^{(L_1)} \\ 2\mathcal{K}_{16,3}^{(L_2)} & \mathcal{K}_{17,4}^{(L_2)} \end{pmatrix}.
+  \]
+  Rigorous interval arithmetic certifies $\abs{\det M_{h=1}} \approx 0.423694 > 0$ and $\abs{\det M_{h=8}} \approx 0.302337 > 0$ (Table~\ref{tab:cert-5d6d}), forcing $H_{34} = H_{45} = S_{35} = S_{44} = 0$.
+\end{enumerate}
+
+Collecting all nine equations gives $H = I_3$ and $S = 0_{3 \times 3}$ identically. By Theorem~\ref{thm:schur-rigidity}(iii), the six real vectors $\{\RePart(\mathbf{u}_m), \ImPart(\mathbf{u}_m)\}_{m \in \{3,4,5\}}$ form an orthogonal $6$-frame in $\R^{d_{\amb}}$, forcing $d_{\amb} \ge 6$. This proves Theorem~\ref{thm:main-5d6d}(ii)--(iii) and completes the proof of Theorem~\ref{thm:main-5d6d}.\hfill$\square$
+
+\begin{table}[!ht]
+\centering
+\caption{Certified exact rational interval values for Theorem~\ref{thm:main-5d6d} at $P_{21} = (\kappa_{21}, \frac{769}{1250}, \frac{89631}{40000})$ (from \texttt{logs/certify\_exact\_fraction.log}; all kernel and determinant intervals have width $< 2 \times 10^{-35}$).}
+\label{tab:cert-5d6d}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Harmonic / Quantity} & \textbf{Ordered Pairs ($\bmod\, 21$)} & \textbf{Certified Value} & \textbf{Forced Identity} \\
+\midrule
+$\kappa_{21}$ & --- & $0.009362812665754 \pm 10^{-36}$ & $\det M_3(\kappa_{21}) = 0$ (IVT) \\
+$\Delta_{R_{20}}$ & --- & $4.36 \times 10^{-4}$ & Sturm: $R_{20}(u) > 0$ on $[-1, 1]$ \\
+$h = 2$ on $L_1$ & $(3,5),\; (16,18)$ & $\abs{\mathcal{K}_{3,5}^{(L_1)}} \approx 0.922259 > 0$ & $\mathbf{u}_3^* \mathbf{u}_5 = 0$ \\
+$h = 6$ on $L_1$ & $(18,3)$ & $\abs{\mathcal{K}_{18,3}^{(L_1)}} \approx 0.376095 > 0$ & $\mathbf{u}_3^\top \mathbf{u}_3 = 0$ \\
+$h = 7$ on $L_1$ & $(17,3),\; (18,4)$ & $\abs{\mathcal{K}_{17,3}^{(L_1)}} \approx 0.233565 > 0$ & $\mathbf{u}_3^\top \mathbf{u}_4 = 0$ \\
+$h = 9$ on $L_1$ & $(16,4),\; (17,5)$ & $\abs{\mathcal{K}_{16,4}^{(L_1)}} \approx 0.145362 > 0$ & $\mathbf{u}_4^\top \mathbf{u}_5 = 0$ \\
+$h = 10$ on $L_1$ & $(16,5)$ & $\abs{\mathcal{K}_{16,5}^{(L_1)}} \approx 0.059399 > 0$ & $\mathbf{u}_5^\top \mathbf{u}_5 = 0$ \\
+$h = 1$ on $(L_1, L_2)$ & $(3,4),(17,18),(4,5),(16,17)$ & $\abs{\det M_{h=1}} \approx 0.423694 > 0$ & $\mathbf{u}_3^*\mathbf{u}_4 = \mathbf{u}_4^*\mathbf{u}_5 = 0$ \\
+$h = 8$ on $(L_1, L_2)$ & $(16,3),(18,5),(17,4)$ & $\abs{\det M_{h=8}} \approx 0.302337 > 0$ & $\mathbf{u}_3^\top\mathbf{u}_5 = \mathbf{u}_4^\top\mathbf{u}_4 = 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Sharpness, and Open Questions}\label{sec:discussion}
+
+We summarize three geometric diagnostics reproduced by \texttt{scripts/explore\_dimension\_bounds.py} that clarify why Theorems~\ref{thm:main-3d4d} and~\ref{thm:main-5d6d} work and where their sharpness boundaries lie.
+
+\paragraph{1. Tightness of the single-loop bound at $P_{\alg}$.}
+At $P_{\alg}$, any $\R^3$ realization satisfying $H = I_2$ must have $\rank(I_2 - S^* S) \le 1$, i.e., largest singular value $\sigma_1(S) = 1$. Parameterizing the full two-dimensional manifold of $(y, t)$ obeying the $L_A$ equations with $\sigma_1(S) = 1$ and evaluating Karp's minimum mean cycle weight over all $100$ inequalities~\eqref{eq:interp-sep} reveals a global maximum of $-0.043215 < 0$, and the exact maximum feasible operator norm over all $10$-cycles at $P_{\alg}$ (in any dimension) is $\norm{S}_{\op} \approx 0.812569$. Our analytic one-loop bound~\eqref{eq:S-bound-10} from $L = [+1, -1]$ achieves $0.861850$, capturing the true full-system obstruction within $6\%$.
+
+\paragraph{2. Why single-harmonic boundaries do not force $d \ge 2$.}
+When $r = 1$ (a single conjugate frequency pair $\{m, K - m\}$), Theorem~\ref{thm:schur-rigidity} reduces to $d_{\amb} \ge 1 + \rank(1 - \abs{\mathbf{u}_1^\top \mathbf{u}_1}^2)$. Testing our zero-sum loop method at the $K = 5$, $m = 1$ single-harmonic double-root point $(\kappa, \beta, \gamma) \approx (0.05, 0.692531, 1.941421)$ yields $\abs{\mathbf{u}_1^\top \mathbf{u}_1} \le 1.00000000$ identically on every loop $L \in \{[1,-1], [2,-2], [1,1,-2]\}$. This tightness reflects a real geometric fact: a one-dimensional cosine wave satisfies $\abs{\mathbf{u}_1^\top \mathbf{u}_1} = 1$ and already saturates the single-harmonic threshold (consistent with the $1$D cycling constructions of~\cite{Fotopoulos2026}). Dimension inflation begins precisely when multiple frequencies mix ($r \ge 2$).
+
+\paragraph{3. Harmonic decoupling on other mixed-harmonic plateaus.}
+The mechanism of Theorem~\ref{thm:main-5d6d} is not specific to $K = 21$. For instance, on the two-harmonic $13$-cycle support $\{2, 3, 10, 11\} \bmod 13$ (studied in~\cite[Proposition~3.13 and Theorem~3.16]{PVT2026}), the four Gram invariants $(\mathbf{u}_2^*\mathbf{u}_3,\, \mathbf{u}_2^\top\mathbf{u}_2,\, \mathbf{u}_2^\top\mathbf{u}_3,\, \mathbf{u}_3^\top\mathbf{u}_3)$ occupy four \emph{completely disjoint} harmonics $h \in \{1, 4, 5, 6\}$. Consequently, at any exact two-lag threshold point supporting $\{2, 3\}/13$, a single active zero-sum loop with nonvanishing kernels at $h = 1, 4, 5, 6$ immediately enforces $H = I_2$ and $S = 0$, giving $d_{\amb} \ge 4$ directly by pure equality rigidity.
+
+\paragraph{Open questions.}
+Our results leave three natural directions open:
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=1pt, topsep=2pt]
+  \item \emph{Open-set dimension separation.} Theorems~\ref{thm:main-3d4d} and~\ref{thm:main-5d6d} certify strict separation at exact algebraic boundary points $P_{\alg}$ and $P_{21}$. Does the separation persist on a positive-measure open subset of parameters, i.e., $\operatorname{int}(\Omega_{\Cycle}^{(2r)} \setminus \Omega_{\Cycle}^{(2r-1)}) \neq \emptyset$ for $r = 2, 3$? (For example, at the interior point $P_{6\mathrm{D}} = (\frac{1}{10}, \frac{101}{200}, \frac{6599}{2500})$, \texttt{scripts/explore\_dimension\_bounds.py} verifies a strictly feasible $6$D $32$-cycle on modes $\{7,8,10\}/32$ with margin $-3.34 \times 10^{-6}$, while eliminating arbitrary folded $\R^5$ orbits of unbounded period in the interior requires quantitative stability of the Schur-complement bound.)
+  \item \emph{Infinite dimension hierarchy and odd-dimensional jumps.} Does $\Omega_{\Cycle}^{(2r-1)} \subsetneq \Omega_{\Cycle}^{(2r)}$ hold for every $r \ge 2$? Conversely, are there parameters where an odd ambient dimension genuinely enlarges the cycling domain, i.e., $\Omega_{\Cycle}^{(2r)} \subsetneq \Omega_{\Cycle}^{(2r+1)}$ (for instance via an $r$-frequency mixed orbit coupled with an additional $1$D period-$2$ mode at $u = -1$)?
+  \item \emph{Complete characterization of $\Omega_{\Cycle}^{(2)}$.} Theorem~\ref{thm:main-3d4d} establishes $\Omega_{\Cycle}^{(2)} \subsetneq \Omega_{\Cycle}$, settling the separation claim in~\cite[Conjecture~5.2]{Fotopoulos2026}; whether the exact equality $\Omega_{\Cycle}^{(2)} = \Omega_{\aug\text{-}\circ}$ holds throughout $\Omega_{\cv}(\Qc_{\kappa,1})$ remains open.
+\end{enumerate}
+
+\appendix
+\section{Exact Rational Interval Arithmetic, Trigonometric Brackets, and Sturm Certification}\label{app:interval}
+
+Our primary verifier \texttt{code/certify\_minimal\_dimension.py} relies exclusively on Python's arbitrary-precision rational type \texttt{fractions.Fraction} and integer arithmetic (\texttt{math.gcd}, \texttt{math.isqrt}), with zero IEEE-754 floating-point values participating in any assertion or branching decision.
+
+\begin{lemma}[Soundness of exact rational interval primitives]\label{lem:iv-sound}
+Let $\mathtt{Iv}(a, b)$ represent the closed interval $[a, b] \subset \R$ with exact rational endpoints $a \le b$ ($a, b \in \Q$).
+\begin{enumerate}[label=(\roman*), leftmargin=2.2em, itemsep=1pt, topsep=2pt]
+  \item Exact rational arithmetic on endpoints (and outward denominator trimming $\lfloor a D \rfloor / D \le a \le b \le \lceil b D \rceil / D$ for $D = 10^{42}$) preserves containment under $+, -, \times, /$, squaring, complex interval operations $\mathtt{CIv}$, and interval Gaussian elimination (\texttt{iv\_linear\_solve}, which aborts if any pivot interval contains $0$, thereby certifying invertibility).
+  \item For $r \in \Q_{>0}$, \texttt{iv\_sqrt\_rat} returns $[a, b]$ verified by exact rational inequalities $a^2 \le r \le b^2$.
+  \item Applying Machin's identity $\pi = 16\arctan(1/5) - 4\arctan(1/239)$ with $38$-term alternating partial sums yields a certified rational bracket $\pi \in [\pi_{\mathrm{lo}}, \pi_{\mathrm{hi}}]$ of width $< 10^{-44}$. For every rational multiple $2\pi m / K$, quadrant reduction maps the angle strictly into $[0, \pi_{\mathrm{lo}}/2] \subset [0, \pi/2]$; since $\cos$ is decreasing and $\sin$ is increasing on $[0, \pi/2]$ and their Taylor series at $x \in [0, \pi/2]$ alternate with strictly decreasing magnitudes beyond the first term ($x^2/6 < 0.42 < 1$), consecutive $26$-term partial sums rigorously enclose $\cos(2\pi m / K)$ and $\sin(2\pi m / K)$ to width $< 10^{-41}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Exact Sturm positivity for interval-enclosed quotient polynomials]\label{lem:sturm-iv}
+Let $R(u) = \sum_{k=0}^{m} r_k u^k$ be a real polynomial whose exact coefficients satisfy $r_k \in [r_k^{\mathrm{lo}}, r_k^{\mathrm{hi}}]$ ($0 \le k \le m$). For any chosen rational approximation $\tilde{R}(u) = \sum_{k=0}^{m} \tilde{r}_k u^k \in \Q[u]$, set
+\[
+  \Delta_R := \sum_{k=0}^{m} \max\!\big(\abs{\tilde{r}_k - r_k^{\mathrm{lo}}},\; \abs{\tilde{r}_k - r_k^{\mathrm{hi}}}\big) \in \Q_{\ge 0},
+  \qquad
+  R_{\mathrm{low}}(u) := \tilde{R}(u) - \Delta_R \in \Q[u].
+\]
+Then $R(u) \ge R_{\mathrm{low}}(u)$ for all $u \in [-1, 1]$. Consequently, if $R_{\mathrm{low}}(-1) > 0$, $R_{\mathrm{low}}(1) > 0$, and the exact square-free Sturm sequence of $R_{\mathrm{low}}$ over $\Q[u]$ (scaling each negated remainder by a strictly positive rational to clear denominators and preserve all signs~\cite{BPR2006}) records zero sign-variation loss between $-1$ and $1$, then $R(u) > 0$ strictly for all $u \in [-1, 1]$.
+\end{lemma}
+
+\begin{proof}
+For every $u \in [-1, 1]$, $\abs{u}^k \le 1$, so $\abs{R(u) - \tilde{R}(u)} \le \sum_{k=0}^{m} \abs{r_k - \tilde{r}_k} \le \Delta_R$, giving $R(u) \ge R_{\mathrm{low}}(u)$. Dividing $R_{\mathrm{low}}$ by $\gcd(R_{\mathrm{low}}, R'_{\mathrm{low}})$ yields a square-free polynomial with identical real roots; since $R_{\mathrm{low}}(\pm 1) > 0$, Sturm's theorem guarantees that zero variation loss on $(-1, 1]$ implies $R_{\mathrm{low}}(u) > 0$ throughout $[-1, 1]$.
+\end{proof}
+
+\paragraph{Independent second implementation (\texttt{code/verify\_cross\_check.py}).}
+To guard against implementation bugs, every certificate is independently cross-verified using Python's \texttt{decimal.Decimal} at $80$-digit precision with explicit directed rounding (\texttt{ROUND\_FLOOR} for lower bounds, \texttt{ROUND\_CEILING} for upper bounds, and non-rounding \texttt{copy\_negate()} for sign inversion), evaluating $P_d(u)$ and $P'_d(u)$ via the division-free Chebyshev recurrences $Q_{n+1} = 2u Q_n - Q_{n-1} + 2$ ($Q_0 = 0, Q_1 = 1$) and $U_{n+1} = 2u U_n - U_{n-1}$. In addition, \texttt{verify\_explicit\_real\_trajectory} constructs explicit real coordinate vectors $z_t \in \R^4$ ($K = 10$ at $P_{\alg}$) and $z_t \in \R^6$ ($K = 21$ at $P_{21}$) and directly verifies the heavy-ball step~\eqref{eq:hb-iter} and all $K^2$ interpolation inequalities~\eqref{eq:thg-interp}.
+
+\section{Lemma-to-Code Audit Map and Artifact Availability}\label{app:audit}
+
+Table~\ref{tab:audit-map} links every mathematical certificate in Sections~\ref{sec:cheb}--\ref{sec:5d6d} and Appendix~\ref{app:interval} to exact functions and line numbers in both independent implementations.
+
+\begin{table}[!ht]
+\centering
+\caption{Lemma-to-code audit map linking every certified proof step to exact functions and line ranges across both independent verifiers (\texttt{code/} directory).}
+\label{tab:audit-map}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Paper Result / Step} & \textbf{Primary: Exact \texttt{Fraction} + Sturm} & \textbf{Cross-Check: Directed \texttt{Decimal}-80} \\
+ & (\texttt{code/certify\_minimal\_dimension.py}) & (\texttt{code/verify\_cross\_check.py}) \\
+\midrule
+Interval primitives & \texttt{Iv} (L63--180), \texttt{iv\_sqrt\_rat/iv\_sqrt} (L183--207), & \texttt{\_d\_*\_lo/hi} (L30--99), \texttt{DIv} (L102--192), \\
+(Lem.~\ref{lem:iv-sound}(i)--(ii)) & \texttt{CIv} (L309--355), \texttt{iv\_linear\_solve} (L599--625) & \texttt{CDIv} (L195--235) \\
+Trig.\ brackets (Lem.~\ref{lem:iv-sound}(iii)) & \texttt{iv\_pi} (L226--235), \texttt{iv\_cos\_sin\_2pi\_rat} (L282--306) & \texttt{div\_pi} (L238--251), \texttt{div\_cos\_sin\_2pi} (L257--313) \\
+Exact Sturm \& $R_{\mathrm{low}}$ & \texttt{sturm\_count\_roots\_half\_open} (L454--490), & Recurrence jet \texttt{div\_P\_d\_eval\_jet} (L332--374), \\
+(Lem.~\ref{lem:sturm-iv}) & \texttt{certify\_iv\_poly\_pos\_via\_sturm} (L628--649) & centered cover \texttt{cross\_check\_cert\_0} (L476--506) \\
+Heavy-Ball kernels & \texttt{hb\_P\_d\_poly\_rat/iv} (L664--694), & \texttt{div\_M/div\_phi} (L316--329), \\
+(Thm.~\ref{thm:cheb-reduction}, Lem.~\ref{lem:zero-sum}) & \texttt{hb\_M\_iv/phi\_iv/loop\_kernel\_iv} (L697--738) & \texttt{div\_loop\_K} (L381--396) \\
+\midrule
+Prop.~\ref{prop:ozf-cert} ($P_{\cv}$ no-cycle) & \texttt{certify\_theorem\_1\_3} (L754--782) & \texttt{cross\_check\_cert\_0} (L476--506) \\
+Thm.~\ref{thm:main-3d4d} (3D vs.\ 4D, $P_{\alg}$) & \texttt{certify\_main\_theorem\_A} (L789--975) & \texttt{cross\_check\_cert\_1} (L509--569), \\
+ & (Sturm $M_8$, $R_7$, $L_A$, $L=[1,-1]$, $\norm{S}_{\op}<1$) & \texttt{verify\_explicit\_real\_trajectory} (L399--464; $100$) \\
+Thm.~\ref{thm:main-5d6d} (5D vs.\ 6D, $P_{21}$) & \texttt{certify\_main\_theorem\_B} (L982--1158) & \texttt{cross\_check\_cert\_2} (L572--629), \\
+ & (IVT $\kappa_{21}$, Sturm $R_{20}$, $L_1, L_2$, $H=I_3, S=0$) & \texttt{verify\_explicit\_real\_trajectory} (L399--464; $441$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Artifact availability and SHA-256 manifest.}
+Both independent zero-dependency verifiers, their provenance-stamped execution logs (\texttt{certify\_exact\_fraction.log} and \texttt{verify\_cross\_check.log} in \texttt{logs/}, running in $3.58\text{\,s}$ and $2.70\text{\,s}$ respectively under Python~3.9.6), the Section~\ref{sec:discussion} diagnostic script (\texttt{scripts/\allowbreak explore\_dimension\_bounds.py}), a one-command \texttt{Makefile} (\texttt{make verify-all-logged sha256 pdf}), and a verbatim \texttt{SHA256SUMS} manifest are maintained at \url{https://github.com/nut109/heavy-ball-cycling-dimension-rigidity} and packaged alongside this manuscript. The three source scripts match the following SHA-256 checksums:
+\begin{itemize}[leftmargin=1.8em, itemsep=0pt, topsep=2pt, parsep=0pt]
+  \item \texttt{code/certify\_minimal\_dimension.py}:\\{\scriptsize\texttt{2b82c05f4c51c3a63e81b3f07b5808232671c058122344f975816b43c5fb769e}}
+  \item \texttt{code/verify\_cross\_check.py}:\\{\scriptsize\texttt{baee9933e636532546f36355dcde9de251a19d57cac3263eafb16022347e3e6d}}
+  \item \texttt{scripts/explore\_dimension\_bounds.py}:\\{\scriptsize\texttt{8dce3db9536c266cb0ba6b397fa400ae5044acd26d18e54a58746c7274b845b9}}
+\end{itemize}
+
+{\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{BPR2006}
+S.~Basu, R.~Pollack, and M.-F.~Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Algorithms and Computation in Mathematics, Vol.~10, Springer, Berlin, 2006.
+
+\bibitem{Fotopoulos2026}
+K.~Fotopoulos, M.~Helcig, K.~Deck, and J.~Alsbach,
+\emph{Non-acceleration of the heavy-ball method in 1D},
+arXiv:2610.25104, October 2026.
+
+\bibitem{GTD2025}
+B.~Goujaud, A.~B.~Taylor, and A.~Dieuleveut,
+\emph{Provable non-accelerations of the heavy-ball method},
+Math.\ Program.\ (2025), \href{https://doi.org/10.1007/s10107-025-02269-2}{\texttt{doi:10.1007/s10107-025-02269-2}} (arXiv:2307.11291).
+
+\bibitem{GTD2025Open}
+B.~Goujaud, A.~B.~Taylor, and A.~Dieuleveut,
+\emph{Open problem: Two riddles in heavy-ball dynamics},
+arXiv:2502.19916, February 2025.
+
+\bibitem{LRP2016}
+L.~Lessard, B.~Recht, and A.~Packard,
+\emph{Analysis and design of optimization algorithms via integral quadratic constraints},
+SIAM J.\ Optim.\ \textbf{26} (2016), no.~1, 57--95.
+
+\bibitem{OShea1967}
+R.~P.~O'Shea,
+\emph{An improved frequency time domain stability criterion for autonomous continuous systems},
+IEEE Trans.\ Automat.\ Control \textbf{12} (1967), no.~6, 725--731.
+
+\bibitem{PVT2026}
+D.~Pasechnyuk-Vilensky and M.~Tak\'a\v{c},
+\emph{Two answers on heavy-ball dynamics},
+arXiv:2610.09912, October 2026.
+
+\bibitem{Polyak1964}
+B.~T.~Polyak,
+\emph{Some methods of speeding up the convergence of iteration methods},
+USSR Comput.\ Math.\ Math.\ Phys.\ \textbf{4} (1964), no.~5, 1--17.
+
+\bibitem{THG2017}
+A.~B.~Taylor, J.~M.~Hendrickx, and F.~Glineur,
+\emph{Smooth strongly convex interpolation and exact worst-case performance of first-order methods},
+Math.\ Program.\ \textbf{161} (2017), no.~1--2, 307--345.
+
+\bibitem{ZF1968}
+G.~Zames and P.~L.~Falb,
+\emph{Stability conditions for systems with monotone and slope-restricted nonlinearities},
+SIAM J.\ Control \textbf{6} (1968), no.~1, 89--108.
+
+\end{thebibliography}
+}
+
+\end{document}

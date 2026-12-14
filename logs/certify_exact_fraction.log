@@ -1,0 +1,68 @@
+=== REPRODUCIBILITY PROVENANCE ===
+UTC timestamp : 2026-12-14T16:05:30Z
+Host / Kernel : Darwin nutdeMacBook-Air.local 24.6.0 Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:40 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T8132 arm64
+Python        : Python 3.9.6
+Source SHA256 :
+2b82c05f4c51c3a63e81b3f07b5808232671c058122344f975816b43c5fb769e  code/certify_minimal_dimension.py
+baee9933e636532546f36355dcde9de251a19d57cac3263eafb16022347e3e6d  code/verify_cross_check.py
+Command       : python3 code/certify_minimal_dimension.py
+======================================================================
+==============================================================================
+CERTIFICATE 0: Theorem 1(3) -- Exact Rational OZF Certificate at P_cv
+==============================================================================
+  [PASS] P_cv = (1/20, 97/200, 261723/100000) strictly in Omega_cv(Q_{kappa,1})
+  [PASS] deg(P_cv) = 11, exact Sturm certifies P_cv(u) > 5.34e-7 on ALL of [-1, 1]
+         P_cv(-1) = 0.16179330, P_cv(1) = 0.24980528
+
+==============================================================================
+CERTIFICATE 1: Main Theorem A -- Sharp 3D vs 4D Separation at P_alg
+               Proves: Omega_{Cycle}^{(3)} < Omega_{Cycle}^{(4)}
+==============================================================================
+  [PASS] Exact Sturm: M_8(g) has unique root g_10 in [2.61, 2.62]
+  [PASS] Rigorous IVT enclosure: g_10 in [+2.617234158447036, +2.617234158447036] (w=7.70e-36)
+  [PASS] Active-lag determinant det(P_+1, P_-3 at u2, u3) strictly changes sign across g_10
+  [PASS] 4D 10-cycle certified: s2* in [+0.27024584, +0.27024584] (w=7.07e-35), s3* in [+0.72975416, +0.72975416] (w=7.07e-35)
+         All 7 non-active lags Delta in {2,3,4,5,6,8,9} strictly < 0
+  [PASS] 11th-deg P_tot(u) = (u^2 - (3-sqrt(5))/8)^2 * R_7(u) certified:
+         All 4 weights lam_{-9,-3,+1,+10} strictly positive
+         Exact rational Sturm certifies R_7(u) > 0 on ALL of [-1, 1] (Delta_R7=1.73e-06)
+  [PASS] L_A = [+1,+1,+1,-3] certified nonzero kernels:
+         |alpha1|  in [+0.892269, +0.892269] (w=2.07e-35)  => H = U^* U = I_2
+         |k_xy|    in [+1.111542, +1.111542] (w=7.39e-34)
+  [PASS] Single loop L = [+1, -1] yields:
+         A*|y| + B*|t| <= -g0, with A in [+0.483257, +0.483257] (w=1.57e-34), B in [+0.461130, +0.461130] (w=1.52e-34), -g0 in [+0.374700, +0.374700] (w=5.46e-35)
+  [PASS] CERTIFIED ||S||_op <= 0.8618495485 < 1
+         => I_2 - S^* S > 0 (rank 2) => d_amb >= 2 + 2 = 4  [3D IMPOSSIBLE!]
+
+==============================================================================
+CERTIFICATE 2: Main Theorem B -- Sharp 5D vs 6D Separation at P_21
+               Proves: Omega_{Cycle}^{(5)} < Omega_{Cycle}^{(6)}
+==============================================================================
+  [PASS] Rigorous IVT enclosure of kappa_21 (det M_3 = 0):
+         kappa_21 in [+0.009362812665754, +0.009362812665754] (w=2.47e-37)  (1/kappa_21 ~ 106.8055119438)
+  [PASS] 6D 21-cycle certified (rank(M_3) = 2 => unique positive spectrum s*):
+         s3* in [+0.10711573, +0.10711573] (w=2.89e-35), s4* in [+0.09532658, +0.09532658] (w=7.28e-36), s5* in [+0.79755769, +0.79755769] (w=2.40e-35)
+         All 17 non-active lags Delta in {1..20}\{1,9,17} strictly < 0
+  [PASS] 26th-deg 6-lag P_tot(u) = prod_{m=3,4,5}(u - cos(2pi m/21))^2 * R_20(u) certified:
+         lam_-25 in [+0.0000533983, +0.0000533983] (w=2.82e-31)
+         lam_-12 in [+0.0038487459, +0.0038487459] (w=2.39e-31)
+         lam_ -4 in [+0.1228704967, +0.1228704967] (w=5.63e-31)
+         lam_  1 in [+0.8703816681, +0.8703816681] (w=9.90e-31)
+         lam_  9 in [+0.0027967970, +0.0027967970] (w=9.19e-32)
+         lam_ 21 in [+0.0000488941, +0.0000488941] (w=1.09e-31)
+         Exact rational Sturm certifies R_20(u) > 0 on ALL of [-1, 1] (Delta_R20=4.36e-04)
+  [PASS] Active zero-sum loop L_1 = [+1,+1,+1,+1,-4] single-unknown kernels:
+         h=2  (u3^* u5): |K(L_1)| in [+0.922259, +0.922259] (w=3.26e-36) > 0  => 0
+         h=6  (u3^T u3): |K(L_1)| in [+0.376095, +0.376095] (w=2.31e-36) > 0  => 0
+         h=7  (u3^T u4): |K(L_1)| in [+0.233565, +0.233565] (w=3.04e-36) > 0  => 0
+         h=9  (u4^T u5): |K(L_1)| in [+0.145362, +0.145362] (w=3.65e-36) > 0  => 0
+         h=10 (u5^T u5): |K(L_1)| in [+0.059399, +0.059399] (w=3.32e-36) > 0  => 0
+  [PASS] Active zero-sum loops (L_1, L_2) two-unknown determinants:
+         h=1 (u3^* u4, u4^* u5): |det M_h1| in [+0.423694, +0.423694] (w=9.60e-36) > 0  => both 0
+         h=8 (u3^T u5, u4^T u4): |det M_h8| in [+0.302337, +0.302337] (w=1.18e-35) > 0  => both 0
+  [PASS] CERTIFIED H = U^* U = I_3 AND S = U^T U = 0_{3x3}
+         => M^* M = I_6 (rank 6) => d_amb >= 6  [5D IMPOSSIBLE!]
+
+==============================================================================
+ALL THREE EXACT ALGEBRAIC CERTIFICATES PASSED IN 3.58s (ZERO FLOATS USED)!
+==============================================================================

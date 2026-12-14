@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, verification software, or execution logs, please cite it as below."
+title: "Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations"
+type: software
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/nut109/heavy-ball-cycling-dimension-rigidity"
+url: "https://github.com/nut109/heavy-ball-cycling-dimension-rigidity"
+authors:
+  - family-names: Ren
+    given-names: Fashen
+    email: fren483@connect.hkust-gz.edu.cn
+    orcid: "https://orcid.org/0009-0006-4822-8620"
+keywords:
+  - heavy-ball method
+  - polyak momentum
+  - smooth strongly convex optimization
+  - periodic cycling
+  - mixed-harmonic cycles
+  - minimal ambient dimension
+  - dimension rigidity
+  - Schur complement
+  - Chebyshev polynomials
+  - Sturm sequence
+  - computer-assisted proof
+  - MSC 90C25
+  - MSC 65G20
+  - MSC 90C22
+  - MSC 37N40
