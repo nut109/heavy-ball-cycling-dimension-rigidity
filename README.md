@@ -4,7 +4,7 @@
 
 **Author:** Fashen Ren (`fren483@connect.hkust-gz.edu.cn`, ORCID: [0009-0006-4822-8620](https://orcid.org/0009-0006-4822-8620))  
 **Repository:** [github.com/nut109/heavy-ball-cycling-dimension-rigidity](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity)  
-**Manuscript:** [paper/main.pdf](paper/main.pdf) (13 pages, LaTeX source in [paper/main.tex](paper/main.tex))  
+**Manuscript:** [paper/main.pdf](paper/main.pdf) (14 pages, LaTeX source in [paper/main.tex](paper/main.tex))  
 **2020 Mathematics Subject Classification:** `90C25` (Primary); `65G20`, `90C22`, `37N40` (Secondary)  
 **Keywords:** Polyak heavy-ball method, smooth strongly convex optimization, periodic cycling, mixed-harmonic cycles, minimal ambient dimension, dimension rigidity, Schur complement, Chebyshev polynomials, Sturm sequence, computer-assisted proof  
 **License:** Code & logs under [MIT](LICENSE); manuscript under CC BY 4.0
@@ -46,7 +46,7 @@ heavy-ball-cycling-dimension-rigidity/
 │   ├── certify_exact_fraction.log         # Verbatim provenance-stamped log from primary exact verifier (~3.6 s)
 │   └── verify_cross_check.log             # Verbatim provenance-stamped log from Decimal-80 cross-checker (~3.6 s)
 ├── paper/
-│   ├── main.tex                           # Complete 13-page LaTeX manuscript (0 warnings, 0 overfulls)
+│   ├── main.tex                           # Complete 14-page LaTeX manuscript (0 warnings, 0 overfulls)
 │   └── main.pdf                           # Compiled PDF from paper/main.tex
 └── scripts/
     └── explore_dimension_bounds.py        # Section 6 sharpness & diagnostic exploration script
