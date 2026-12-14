@@ -1,5 +1,11 @@
 # Revision History and Verification Audit Trail
 
+## v1.0.1 (2026-12-15)
+- **Hardened exact verification & CI audit:**
+  - Added exact symbolic $\mathbb{Q}(\sqrt{5})[g]$ identity check in `code/certify_minimal_dimension.py` proving $((1-\kappa)g)^4 \det_{10}(g) \equiv (A_4(g) + \sqrt{5}B_4(g)) / 4\times 10^8$ identically across all powers $g^0,\dots,g^4$, closing $g_* = g_{10}$ symbolically.
+  - Added independent 80-digit directed-rounding `decimal.Decimal` centered mean-value branch-and-bound positivity covers for $R_7(u) > 0.031$ ($17$ sub-boxes) and $R_{20}(u) > 0.09$ ($433$ sub-boxes) on $[-1, 1]$ in `code/verify_cross_check.py` (removing unused helper code so every docstring claim is directly executed and verified independently of Sturm sequences).
+  - Added GitHub Actions CI workflow (`.github/workflows/verify.yml`) running `make sha256 && make verify-all` across Python 3.9, 3.11, and 3.12, and refreshed provenance logs and `SHA256SUMS`.
+
 ## v1.0.0 (2026-12-14)
 - **Initial public artifact release** accompanying *Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations* (`heavy-ball-cycling-dimension-rigidity`).
 - **Main results certified:**

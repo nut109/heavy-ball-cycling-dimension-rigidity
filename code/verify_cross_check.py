@@ -464,13 +464,139 @@ def verify_explicit_real_trajectory(K: int, modes, weights_s, kap: DIv, bet: DIv
     return max_nonactive
 
 
-def verify_interval_cover_pos(eval_fn, n_sub: int):
-    """Subdivide [-1, 1] into n_sub exact intervals and certify eval_fn(box) > 0 on every box."""
-    for i in range(n_sub):
-        lo = DIv.rat(-n_sub + 2 * i, n_sub).lo
-        hi = DIv.rat(-n_sub + 2 * (i + 1), n_sub).hi
-        val = eval_fn(DIv(lo, hi))
-        assert val.strictly_pos(), f"Interval cover failed on sub-box {i}/{n_sub}: [{val.lo}, {val.hi}]"
+def div_poly_add(a, b):
+    n = max(len(a), len(b))
+    res = [DIv(0)] * n
+    for i, c in enumerate(a):
+        res[i] = res[i] + c
+    for i, c in enumerate(b):
+        res[i] = res[i] + c
+    return res
+
+
+def div_poly_sub(a, b):
+    return div_poly_add(a, [-c for c in b])
+
+
+def div_poly_mul(a, b):
+    res = [DIv(0)] * (len(a) + len(b) - 1)
+    for i, ca in enumerate(a):
+        for j, cb in enumerate(b):
+            res[i + j] = res[i + j] + ca * cb
+    return res
+
+
+def div_poly_scale(a, s: DIv):
+    return [c * s for c in a]
+
+
+def div_poly_eval_jet(coeffs, x: DIv):
+    """Horner evaluation of (p(x), p'(x)) in directed Decimal-80 interval arithmetic."""
+    val = DIv(0)
+    dval = DIv(0)
+    for c in reversed(coeffs):
+        dval = dval * x + val
+        val = val * x + c
+    return val, dval
+
+
+def div_poly_exact_quotient(P_coeffs, D_coeffs):
+    """Top-down interval polynomial quotient R(u) = P(u) / D(u) when algebraically exact."""
+    a = list(P_coeffs)
+    deg_a = len(a) - 1
+    deg_d = len(D_coeffs) - 1
+    assert deg_a >= deg_d
+    q = [DIv(0)] * (deg_a - deg_d + 1)
+    lead_d = D_coeffs[-1]
+    for deg in range(deg_a - deg_d, -1, -1):
+        coef = a[deg + deg_d] / lead_d
+        q[deg] = coef
+        for i in range(deg_d + 1):
+            a[deg + i] = a[deg + i] - coef * D_coeffs[i]
+    return q, a[:deg_d]
+
+
+def div_P_d_poly(d: int, kap: DIv, bet: DIv, gam: DIv):
+    """Build P_d(u) monomial coefficients in DIv via division-free Chebyshev recurrences."""
+    ad = abs(d)
+    sgn = DIv(1 if d > 0 else -1)
+    den = (DIv(1) - kap) * gam
+    p = [(DIv(1) + bet - kap * gam) / den, -(DIv(1) + bet) / den]
+    one_m_p = [DIv(1) - p[0], -p[1]]
+    c_q = (DIv(1) - bet).sq() / den.sq()
+    A = div_poly_sub(div_poly_mul(p, one_m_p), [c_q, DIv(0), -c_q])
+
+    # Q_n(u) = (1 - T_n(u)) / (1 - u): Q_0 = 0, Q_1 = 1, Q_{n+1} = 2u Q_n - Q_{n-1} + 2
+    two_u = [DIv(0), DIv(2)]
+    q0, q1 = [DIv(0)], [DIv(1)]
+    for _ in range(2, ad + 1):
+        nq = div_poly_add(div_poly_sub(div_poly_mul(two_u, q1), q0), [DIv(2)])
+        q0, q1 = q1, nq
+    Q_ad = q1
+
+    # U_{n-1}(u): U_0 = 1, U_1 = 2u, U_{k+1} = 2u U_k - U_{k-1}
+    if ad == 1:
+        U_ad_1 = [DIv(1)]
+    else:
+        u0, u1 = [DIv(1)], [DIv(0), DIv(2)]
+        for _ in range(2, ad):
+            nu = div_poly_sub(div_poly_mul(two_u, u1), u0)
+            u0, u1 = u1, nu
+        U_ad_1 = u1
+
+    t1 = div_poly_mul([-c for c in A], Q_ad)
+    t2 = div_poly_scale(div_poly_mul([DIv(1), DIv(1)], U_ad_1), sgn * ((DIv(1) - bet) / den))
+    return div_poly_add(t1, t2)
+
+
+def div_linear_solve(A, b):
+    """Rigorous directed Decimal-80 interval Gaussian elimination with partial pivoting."""
+    n = len(b)
+    M = [[DIv.wrap(A[i][j]) for j in range(n)] + [DIv.wrap(b[i])] for i in range(n)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(M[r][col].mid()))
+        M[col], M[piv] = M[piv], M[col]
+        pv = M[col][col]
+        if pv.lo <= 0 <= pv.hi:
+            raise ZeroDivisionError(f"DIv pivot contains 0 at col {col}")
+        for r in range(col + 1, n):
+            fac = M[r][col] / pv
+            M[r][col] = DIv(0)
+            for c in range(col + 1, n + 1):
+                M[r][c] = M[r][c] - fac * M[col][c]
+    x = [DIv(0)] * n
+    for r in range(n - 1, -1, -1):
+        s = M[r][n]
+        for c in range(r + 1, n):
+            s = s - M[r][c] * x[c]
+        x[r] = s / M[r][r]
+    return x
+
+
+def verify_poly_pos_cover(coeffs, lower_bound: DIv = None, label: str = "poly") -> int:
+    """
+    Rigorous adaptive centered mean-value branch-and-bound proof that
+    p(u) > lower_bound for ALL u in [-1, 1] (completely independent of Sturm sequences).
+    Returns number of certified covering sub-boxes.
+    """
+    lb = DIv(0) if lower_bound is None else lower_bound
+    stack = [DIv(Decimal(-1), Decimal(1))]
+    leaves = 0
+    while stack:
+        box = stack.pop()
+        m_dec = box.mid()
+        assert box.lo <= m_dec <= box.hi
+        m = DIv(m_dec)
+        val_m = div_poly_eval_jet(coeffs, m)[0] - lb
+        dval_b = div_poly_eval_jet(coeffs, box)[1]
+        encl = val_m + dval_b * (box - m)
+        if encl.strictly_pos():
+            leaves += 1
+        else:
+            assert box.width() > Decimal("1e-20"), f"Branch-and-bound failed to certify {label} > lb"
+            stack.append(DIv(box.lo, m_dec))
+            stack.append(DIv(m_dec, box.hi))
+    return leaves
 
 
 def cross_check_cert_0():
@@ -546,6 +672,35 @@ def cross_check_cert_1():
     print(f"  [PASS] Explicit R^4 10-cycle verified directly on real coordinates:")
     print(f"         All 100 THG inequalities satisfied (max non-active I(z_a,z_b) <= {float(max_I):+.6e} < 0)")
 
+    # Cross-check all-K collapse polynomial R_7(u) > 0.031 > 0 on [-1, 1] via centered B&B cover!
+    lags10 = [-9, -3, 1, 10]
+    P10_jets_u2 = {d: div_P_d_eval_jet(d, u2, kap, bet, g10) for d in lags10}
+    P10_jets_u3 = {d: div_P_d_eval_jet(d, u3, kap, bet, g10) for d in lags10}
+    A10 = [
+        [P10_jets_u2[-9][0], P10_jets_u2[-3][0], DIv(0)],
+        [P10_jets_u2[-9][1], P10_jets_u2[-3][1], P10_jets_u2[10][1]],
+        [P10_jets_u3[-9][1], P10_jets_u3[-3][1], P10_jets_u3[10][1]],
+    ]
+    b10 = [-P10_jets_u2[1][0], -P10_jets_u2[1][1], -P10_jets_u3[1][1]]
+    sol10 = div_linear_solve(A10, b10)
+    lam10_raw = {-9: sol10[0], -3: sol10[1], 1: DIv(1), 10: sol10[2]}
+    lam10_sum = sum(lam10_raw.values(), DIv(0))
+    lam10 = {d: lam10_raw[d] / lam10_sum for d in lags10}
+    for d in lags10:
+        assert lam10[d].strictly_pos()
+    P_tot10 = [DIv(0)] * 12
+    for d in lags10:
+        P_tot10 = div_poly_add(P_tot10, div_poly_scale(div_P_d_poly(d, kap, bet, g10), lam10[d]))
+    c0_10 = (DIv(3) - sqrt5) / DIv(8)
+    D2_10 = [-c0_10, DIv(0), DIv(1)]
+    D4_10 = div_poly_mul(D2_10, D2_10)
+    R7_div, rem7_div = div_poly_exact_quotient(P_tot10, D4_10)
+    for rc in rem7_div:
+        assert rc.lo <= 0 <= rc.hi
+    leaves_R7 = verify_poly_pos_cover(R7_div, DIv.rat(31, 1000), label="R_7")
+    print(f"  [PASS] Independent Decimal-80 centered B&B cover certifies R_7(u) > 0.031 on [-1, 1]")
+    print(f"         Certified in {leaves_R7} interval sub-boxes (independent of Sturm)")
+
     # Cross-check Schur complement ||S||_op < 1 via L_A and L = [+1, -1]
     Ms = {m: div_M(m, K, kap, bet, g10) for m in range(K)}
     ws = {k: CDIv(*div_cos_sin_2pi(k, K)) for k in range(K)}
@@ -611,6 +766,41 @@ def cross_check_cert_2():
     max_I = verify_explicit_real_trajectory(K, [3, 4, 5], s_star, kap21, bet, gam, {1, 9, 17})
     print(f"  [PASS] Explicit R^6 21-cycle verified directly on real coordinates:")
     print(f"         All 441 THG inequalities satisfied (max non-active I(z_a,z_b) <= {float(max_I):+.6e} < 0)")
+
+    # Cross-check all-K collapse polynomial R_20(u) > 0.09 > 0 on [-1, 1] via centered B&B cover!
+    lags21 = [-25, -12, -4, 1, 9, 21]
+    unk21 = [-25, -12, -4, 9, 21]
+    u_r21 = {m: div_cos_sin_2pi(m, K)[0] for m in [3, 4, 5]}
+    jets21 = {m: {d: div_P_d_eval_jet(d, u_r21[m], kap21, bet, gam) for d in lags21} for m in [3, 4, 5]}
+    A21, b21 = [], []
+    for m in [3, 4]:
+        A21.append([jets21[m][d][0] for d in unk21])
+        b21.append(-jets21[m][1][0])
+    for m in [3, 4, 5]:
+        A21.append([jets21[m][d][1] for d in unk21])
+        b21.append(-jets21[m][1][1])
+    sol21 = div_linear_solve(A21, b21)
+    lam21_raw = {d: sol21[i] for i, d in enumerate(unk21)}
+    lam21_raw[1] = DIv(1)
+    lam21_sum = sum(lam21_raw.values(), DIv(0))
+    lam21 = {d: lam21_raw[d] / lam21_sum for d in lags21}
+    for d in lags21:
+        assert lam21[d].strictly_pos()
+    P_tot21 = [DIv(0)] * 27
+    for d in lags21:
+        P_tot21 = div_poly_add(P_tot21, div_poly_scale(div_P_d_poly(d, kap21, bet, gam), lam21[d]))
+    val_u5_21 = div_poly_eval_jet(P_tot21, u_r21[5])[0]
+    assert val_u5_21.lo <= 0 <= val_u5_21.hi
+    D3_21 = [DIv(1)]
+    for m in [3, 4, 5]:
+        D3_21 = div_poly_mul(D3_21, [-u_r21[m], DIv(1)])
+    D6_21 = div_poly_mul(D3_21, D3_21)
+    R20_div, rem20_div = div_poly_exact_quotient(P_tot21, D6_21)
+    for rc in rem20_div:
+        assert rc.lo <= 0 <= rc.hi
+    leaves_R20 = verify_poly_pos_cover(R20_div, DIv.rat(9, 100), label="R_20")
+    print(f"  [PASS] Independent Decimal-80 centered B&B cover certifies R_20(u) > 0.09 on [-1, 1]")
+    print(f"         Certified in {leaves_R20} interval sub-boxes (independent of Sturm)")
 
     # Cross-check pure equality rigidity via L1, L2
     Ms = {m: div_M(m, K, kap21, bet, gam) for m in range(K)}

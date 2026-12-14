@@ -1,10 +1,10 @@
 === REPRODUCIBILITY PROVENANCE ===
-UTC timestamp : 2026-12-14T16:05:30Z
+UTC timestamp : 2026-12-14T16:28:31Z
 Host / Kernel : Darwin nutdeMacBook-Air.local 24.6.0 Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:40 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T8132 arm64
 Python        : Python 3.9.6
 Source SHA256 :
-2b82c05f4c51c3a63e81b3f07b5808232671c058122344f975816b43c5fb769e  code/certify_minimal_dimension.py
-baee9933e636532546f36355dcde9de251a19d57cac3263eafb16022347e3e6d  code/verify_cross_check.py
+fb225721f5c1827f503345b36495e43662ee7b54ebbc2aebc07c04e00cdd3fb6  code/certify_minimal_dimension.py
+cf90425e45369b29f11e9a26718da87daa1576e5490e751d0e599df63aea6228  code/verify_cross_check.py
 Command       : python3 code/certify_minimal_dimension.py
 ======================================================================
 ==============================================================================
@@ -20,6 +20,7 @@ CERTIFICATE 1: Main Theorem A -- Sharp 3D vs 4D Separation at P_alg
 ==============================================================================
   [PASS] Exact Sturm: M_8(g) has unique root g_10 in [2.61, 2.62]
   [PASS] Rigorous IVT enclosure: g_10 in [+2.617234158447036, +2.617234158447036] (w=7.70e-36)
+  [PASS] Exact Q(sqrt(5))[g] identity: ((1-kap)*g)^4 * det10(g) == (A4(g) + sqrt(5)*B4(g)) / 4e8
   [PASS] Active-lag determinant det(P_+1, P_-3 at u2, u3) strictly changes sign across g_10
   [PASS] 4D 10-cycle certified: s2* in [+0.27024584, +0.27024584] (w=7.07e-35), s3* in [+0.72975416, +0.72975416] (w=7.07e-35)
          All 7 non-active lags Delta in {2,3,4,5,6,8,9} strictly < 0
@@ -64,5 +65,5 @@ CERTIFICATE 2: Main Theorem B -- Sharp 5D vs 6D Separation at P_21
          => M^* M = I_6 (rank 6) => d_amb >= 6  [5D IMPOSSIBLE!]
 
 ==============================================================================
-ALL THREE EXACT ALGEBRAIC CERTIFICATES PASSED IN 3.58s (ZERO FLOATS USED)!
+ALL THREE EXACT ALGEBRAIC CERTIFICATES PASSED IN 3.59s (ZERO FLOATS USED)!
 ==============================================================================

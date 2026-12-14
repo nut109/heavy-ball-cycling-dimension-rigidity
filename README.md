@@ -1,5 +1,7 @@
 # Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations
 
+[![Exact Algebraic Verification](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity/actions/workflows/verify.yml/badge.svg)](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity/actions/workflows/verify.yml)
+
 **Author:** Fashen Ren (`fren483@connect.hkust-gz.edu.cn`, ORCID: [0009-0006-4822-8620](https://orcid.org/0009-0006-4822-8620))  
 **Repository:** [github.com/nut109/heavy-ball-cycling-dimension-rigidity](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity)  
 **Manuscript:** [paper/main.pdf](paper/main.pdf) (13 pages, LaTeX source in [paper/main.tex](paper/main.tex))  
@@ -35,13 +37,14 @@ heavy-ball-cycling-dimension-rigidity/
 ├── LICENSE                                # MIT License (code & logs); manuscript under CC BY 4.0
 ├── Makefile                               # One-command verification, provenance logging, SHA-256 & PDF build
 ├── SHA256SUMS                             # Verbatim SHA-256 manifest for code, scripts & logs
+├── .github/workflows/verify.yml           # GitHub Actions CI (Python 3.9/3.11/3.12: sha256 + verify-all)
 ├── .gitignore
 ├── code/
-│   ├── certify_minimal_dimension.py       # Primary verifier: exact Fraction outward intervals + rational Sturm
-│   └── verify_cross_check.py              # Second verifier: 80-digit directed Decimal + explicit R^4/R^6 THG checks
+│   ├── certify_minimal_dimension.py       # Primary verifier: exact Fraction outward intervals + rational Sturm + Q(sqrt(5))[g] identity
+│   └── verify_cross_check.py              # Second verifier: 80-digit directed Decimal + B&B covers (P_cv, R_7, R_20) + R^4/R^6 THG checks
 ├── logs/
-│   ├── certify_exact_fraction.log         # Verbatim provenance-stamped log from primary exact verifier (3.58 s)
-│   └── verify_cross_check.log             # Verbatim provenance-stamped log from Decimal-80 cross-checker (2.70 s)
+│   ├── certify_exact_fraction.log         # Verbatim provenance-stamped log from primary exact verifier (~3.6 s)
+│   └── verify_cross_check.log             # Verbatim provenance-stamped log from Decimal-80 cross-checker (~3.6 s)
 ├── paper/
 │   ├── main.tex                           # Complete 13-page LaTeX manuscript (0 warnings, 0 overfulls)
 │   └── main.pdf                           # Compiled PDF from paper/main.tex

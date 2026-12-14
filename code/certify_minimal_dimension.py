@@ -834,8 +834,76 @@ def certify_main_theorem_A():
     print(f"  [PASS] Exact Sturm: M_8(g) has unique root g_10 in [2.61, 2.62]")
     print(f"  [PASS] Rigorous IVT enclosure: g_10 in {g10.fmt(15)}")
 
-    # Verify algebraically that F_alg(g_10) = 0 <=> det(P_{+1}, P_{-3} at u2, u3) = 0:
-    # We evaluate det directly at g_10 endpoints to confirm opposite signs!
+    # Verify algebraically in exact Q(sqrt(5))[g] arithmetic that
+    #   ((1 - kappa) * g)^4 * det10(g) === (A4(g) + sqrt(5) * B4(g)) / 400000000
+    # identically for all g, certifying g_* == g_10 symbolically (not merely by IVT).
+    def q5_add(x, y):
+        return (x[0] + y[0], x[1] + y[1])
+
+    def q5_sub(x, y):
+        return (x[0] - y[0], x[1] - y[1])
+
+    def q5_mul(x, y):
+        return (x[0] * y[0] + 5 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+    def q5_scale(x, s):
+        return (x[0] * s, x[1] * s)
+
+    def p5_add(p, q):
+        n = max(len(p), len(q))
+        r = [(Fraction(0), Fraction(0))] * n
+        for i, c in enumerate(p):
+            r[i] = q5_add(r[i], c)
+        for i, c in enumerate(q):
+            r[i] = q5_add(r[i], c)
+        return r
+
+    def p5_sub(p, q):
+        return p5_add(p, [(-c[0], -c[1]) for c in q])
+
+    def p5_mul(p, q):
+        r = [(Fraction(0), Fraction(0))] * (len(p) + len(q) - 1)
+        for i, cp in enumerate(p):
+            for j, cq in enumerate(q):
+                r[i + j] = q5_add(r[i + j], q5_mul(cp, cq))
+        return r
+
+    def scaled_Pd_in_g_q5(d, u_q5):
+        """Exact polynomial ((1-kap)*g)^2 * P_d(u; g) in Q(sqrt(5))[g] for d in {1, -3}."""
+        one = (Fraction(1), Fraction(0))
+        one_m_u = q5_sub(one, u_q5)
+        one_p_u = q5_add(one, u_q5)
+        u_sq = q5_mul(u_q5, u_q5)
+        w_q5 = q5_scale(one_m_u, 1 + bet)
+        p_num = [w_q5, (-kap, Fraction(0))]
+        omp_num = [(-w_q5[0], -w_q5[1]), one]
+        q2_num = [q5_scale(q5_sub(one, u_sq), (1 - bet) ** 2)]
+        A_num = p5_sub(p5_mul(p_num, omp_num), q2_num)
+        if d == 1:
+            Qd, U_val, sgn = one, one, Fraction(1)
+        else:
+            assert d == -3
+            Qd = q5_add(q5_add(q5_scale(u_sq, Fraction(4)), q5_scale(u_q5, Fraction(4))), one)
+            U_val = q5_sub(q5_scale(u_sq, Fraction(4)), one)
+            sgn = Fraction(-1)
+        t1 = p5_mul([(-c[0], -c[1]) for c in A_num], [Qd])
+        lin_coef = q5_scale(q5_mul(one_p_u, U_val), sgn * (1 - bet) * (1 - kap))
+        return p5_add(t1, [(Fraction(0), Fraction(0)), lin_coef])
+
+    u2_q5 = (Fraction(-1, 4), Fraction(1, 4))
+    u3_q5 = (Fraction(1, 4), Fraction(-1, 4))
+    det10_poly_q5 = p5_sub(
+        p5_mul(scaled_Pd_in_g_q5(1, u2_q5), scaled_Pd_in_g_q5(-3, u3_q5)),
+        p5_mul(scaled_Pd_in_g_q5(1, u3_q5), scaled_Pd_in_g_q5(-3, u2_q5)),
+    )
+    assert len(det10_poly_q5) == 5
+    scale_exact = Fraction(1, 400000000)
+    for k in range(5):
+        assert det10_poly_q5[k] == (A4[k] * scale_exact, B4[k] * scale_exact), (
+            f"Symbolic Q(sqrt(5))[g] identity failed at g^{k}: {det10_poly_q5[k]}"
+        )
+
+    # Also cross-check opposite signs of det10 across g10 interval endpoints:
     u2 = (sqrt5 - Iv(1)) / Iv(4)
     u3 = -u2
     def det10_at(g_rat: Fraction) -> Iv:
@@ -846,6 +914,7 @@ def certify_main_theorem_A():
     assert (d_lo.strictly_pos() and d_hi.strictly_neg()) or (
         d_lo.strictly_neg() and d_hi.strictly_pos()
     ), "Determinant must change sign across g10 bracket!"
+    print(f"  [PASS] Exact Q(sqrt(5))[g] identity: ((1-kap)*g)^4 * det10(g) == (A4(g) + sqrt(5)*B4(g)) / 4e8")
     print(f"  [PASS] Active-lag determinant det(P_+1, P_-3 at u2, u3) strictly changes sign across g_10")
 
     # --- Step 2: Certify existence of 4D 10-cycle at P_alg ---

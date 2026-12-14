@@ -1,10 +1,10 @@
 === REPRODUCIBILITY PROVENANCE ===
-UTC timestamp : 2026-12-14T16:05:34Z
+UTC timestamp : 2026-12-14T16:28:34Z
 Host / Kernel : Darwin nutdeMacBook-Air.local 24.6.0 Darwin Kernel Version 24.6.0: Mon Jul 14 11:30:40 PDT 2025; root:xnu-11417.140.69~1/RELEASE_ARM64_T8132 arm64
 Python        : Python 3.9.6
 Source SHA256 :
-2b82c05f4c51c3a63e81b3f07b5808232671c058122344f975816b43c5fb769e  code/certify_minimal_dimension.py
-baee9933e636532546f36355dcde9de251a19d57cac3263eafb16022347e3e6d  code/verify_cross_check.py
+fb225721f5c1827f503345b36495e43662ee7b54ebbc2aebc07c04e00cdd3fb6  code/certify_minimal_dimension.py
+cf90425e45369b29f11e9a26718da87daa1576e5490e751d0e599df63aea6228  code/verify_cross_check.py
 Command       : python3 code/verify_cross_check.py
 ======================================================================
 ==============================================================================
@@ -19,6 +19,8 @@ CROSS-CHECK 1 (Decimal-80 Directed): Main Theorem A (3D vs 4D at P_alg)
   [PASS] Independent 50-digit Decimal IVT bracket: g_10 width = 6.53e-57
   [PASS] Explicit R^4 10-cycle verified directly on real coordinates:
          All 100 THG inequalities satisfied (max non-active I(z_a,z_b) <= -2.821479e-02 < 0)
+  [PASS] Independent Decimal-80 centered B&B cover certifies R_7(u) > 0.031 on [-1, 1]
+         Certified in 17 interval sub-boxes (independent of Sturm)
   [PASS] Independent Decimal-80 Schur bound: ||S||_op <= 0.861849548488 < 1 => d >= 4
 
 ==============================================================================
@@ -27,10 +29,12 @@ CROSS-CHECK 2 (Decimal-80 Directed): Main Theorem B (5D vs 6D at P_21)
   [PASS] Independent 50-digit Decimal IVT bracket: kappa_21 width = 6.53e-60
   [PASS] Explicit R^6 21-cycle verified directly on real coordinates:
          All 441 THG inequalities satisfied (max non-active I(z_a,z_b) <= -7.245827e-03 < 0)
+  [PASS] Independent Decimal-80 centered B&B cover certifies R_20(u) > 0.09 on [-1, 1]
+         Certified in 433 interval sub-boxes (independent of Sturm)
   [PASS] Independent Decimal-80 equality rigidity: all 5 single kernels > 0,
          |det M_h1| = 0.42369356 > 0, |det M_h8| = 0.30233668 > 0
          => H = I_3, S = 0 => d >= 6
 
 ==============================================================================
-INDEPENDENT DECIMAL-80 CROSS-VERIFICATION PASSED IN 2.70s!
+INDEPENDENT DECIMAL-80 CROSS-VERIFICATION PASSED IN 3.45s!
 ==============================================================================
