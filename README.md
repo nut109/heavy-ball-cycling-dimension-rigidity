@@ -4,7 +4,7 @@
 [![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223188.svg)](https://doi.org/10.5281/zenodo.25223188)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25222408.svg)](https://doi.org/10.5281/zenodo.25222408)
 
-**Author:** Fashen Ren (`fren483@connect.hkust-gz.edu.cn`, ORCID: [0009-0006-4822-8620](https://orcid.org/0009-0006-4822-8620))  
+**Authors:** Fashen Ren (`fren483@connect.hkust-gz.edu.cn`, ORCID: [0009-0006-4822-8620](https://orcid.org/0009-0006-4822-8620)), Shibo Zheng (`2023151610075@stu.scu.edu.cn`, ORCID: [0009-0006-4347-0098](https://orcid.org/0009-0006-4347-0098))  
 **Repository:** [github.com/nut109/heavy-ball-cycling-dimension-rigidity](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity)  
 **Preprint (Zenodo DOI):** [10.5281/zenodo.25223188](https://doi.org/10.5281/zenodo.25223188)  
 **Software Archive (Zenodo Concept DOI):** [10.5281/zenodo.25222408](https://doi.org/10.5281/zenodo.25222408)  
@@ -84,8 +84,8 @@ make pdf
 ## Citation
 
 ```bibtex
-@misc{Ren2026HeavyBallDimensionRigidity,
-  author       = {Fashen Ren},
+@misc{RenZheng2026HeavyBallDimensionRigidity,
+  author       = {Fashen Ren and Shibo Zheng},
   title        = {Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations},
   year         = {2026},
   month        = dec,

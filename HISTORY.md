@@ -1,5 +1,10 @@
 # Revision History and Verification Audit Trail
 
+## v1.0.2 (2026-12-15)
+- **Author metadata updated:**
+  - Added second author Shibo Zheng (`2023151610075@stu.scu.edu.cn`, ORCID `0009-0006-4347-0098`) across `paper/main.tex`, `paper/main.pdf`, `README.md`, `CITATION.cff`, `.zenodo.json`, and `LICENSE`.
+  - All five SHA-256 verification scripts and logs in `SHA256SUMS` remain byte-for-byte identical to `v1.0.0`.
+
 ## v1.0.1 (2026-12-15)
 - **Permanent Zenodo archival DOIs embedded:**
   - Embedded the Zenodo Software Archive Concept DOI (`10.5281/zenodo.25222408`) and standalone Preprint DOI (`10.5281/zenodo.25223188`) into `paper/main.tex` (Appendix B), `paper/main.pdf`, `README.md`, `CITATION.cff`, and `.zenodo.json`.

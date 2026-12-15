@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, verification software, or execution logs, please cite it as below."
 title: "Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations"
 type: software
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-15"
 doi: "10.5281/zenodo.25222408"
 identifiers:
@@ -20,6 +20,10 @@ authors:
     given-names: Fashen
     email: fren483@connect.hkust-gz.edu.cn
     orcid: "https://orcid.org/0009-0006-4822-8620"
+  - family-names: Zheng
+    given-names: Shibo
+    email: 2023151610075@stu.scu.edu.cn
+    orcid: "https://orcid.org/0009-0006-4347-0098"
 keywords:
   - heavy-ball method
   - polyak momentum
