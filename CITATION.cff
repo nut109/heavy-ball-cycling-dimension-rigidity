@@ -2,8 +2,16 @@ cff-version: 1.2.0
 message: "If you use this manuscript, verification software, or execution logs, please cite it as below."
 title: "Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations"
 type: software
-version: "1.0.0"
-date-released: "2026-12-14"
+version: "1.0.1"
+date-released: "2026-12-15"
+doi: "10.5281/zenodo.25222408"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25222408"
+    description: "Zenodo software archive concept DOI (resolves to latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25223188"
+    description: "Zenodo standalone preprint DOI"
 license: MIT
 repository-code: "https://github.com/nut109/heavy-ball-cycling-dimension-rigidity"
 url: "https://github.com/nut109/heavy-ball-cycling-dimension-rigidity"

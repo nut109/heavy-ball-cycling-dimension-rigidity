@@ -1,9 +1,13 @@
 # Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations
 
 [![Exact Algebraic Verification](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity/actions/workflows/verify.yml/badge.svg)](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity/actions/workflows/verify.yml)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25223188.svg)](https://doi.org/10.5281/zenodo.25223188)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25222408.svg)](https://doi.org/10.5281/zenodo.25222408)
 
 **Author:** Fashen Ren (`fren483@connect.hkust-gz.edu.cn`, ORCID: [0009-0006-4822-8620](https://orcid.org/0009-0006-4822-8620))  
 **Repository:** [github.com/nut109/heavy-ball-cycling-dimension-rigidity](https://github.com/nut109/heavy-ball-cycling-dimension-rigidity)  
+**Preprint (Zenodo DOI):** [10.5281/zenodo.25223188](https://doi.org/10.5281/zenodo.25223188)  
+**Software Archive (Zenodo Concept DOI):** [10.5281/zenodo.25222408](https://doi.org/10.5281/zenodo.25222408)  
 **Manuscript:** [paper/main.pdf](paper/main.pdf) (14 pages, LaTeX source in [paper/main.tex](paper/main.tex))  
 **2020 Mathematics Subject Classification:** `90C25` (Primary); `65G20`, `90C22`, `37N40` (Secondary)  
 **Keywords:** Polyak heavy-ball method, smooth strongly convex optimization, periodic cycling, mixed-harmonic cycles, minimal ambient dimension, dimension rigidity, Schur complement, Chebyshev polynomials, Sturm sequence, computer-assisted proof  
@@ -85,7 +89,9 @@ make pdf
   title        = {Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations},
   year         = {2026},
   month        = dec,
-  url          = {https://github.com/nut109/heavy-ball-cycling-dimension-rigidity},
-  note         = {Preprint and exact rational computer-assisted verification artifact}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25223188},
+  url          = {https://doi.org/10.5281/zenodo.25223188},
+  note         = {Preprint. Companion verification software and logs archived at https://doi.org/10.5281/zenodo.25222408 and https://github.com/nut109/heavy-ball-cycling-dimension-rigidity}
 }
 ```

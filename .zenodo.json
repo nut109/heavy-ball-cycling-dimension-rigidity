@@ -1,6 +1,6 @@
 {
   "title": "Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations",
-  "description": "Manuscript, two independent zero-dependency algebraic verifiers (exact arbitrary-precision Fraction outward intervals with rational Sturm root counting, and 80-digit directed-rounding Decimal with explicit R^4 and R^6 coordinate interpolation checks), diagnostic scripts, and verbatim execution logs proving sharp ambient-dimension separations Omega_Cycle^(3) < Omega_Cycle^(4) and Omega_Cycle^(5) < Omega_Cycle^(6) for Polyak's heavy-ball method across all finite periods K >= 3. MSC 2020: 90C25 (Primary); 65G20, 90C22, 37N40 (Secondary).",
+  "description": "Verification software (MIT License), two independent zero-dependency algebraic verifiers (exact arbitrary-precision Fraction outward intervals with rational Sturm root counting, and 80-digit directed-rounding Decimal with explicit R^4 and R^6 coordinate interpolation checks), diagnostic scripts, verbatim execution logs, and companion manuscript (CC BY 4.0; standalone preprint also archived at doi:10.5281/zenodo.25223188) proving sharp ambient-dimension separations Omega_Cycle^(3) < Omega_Cycle^(4) and Omega_Cycle^(5) < Omega_Cycle^(6) for Polyak's heavy-ball method across all finite periods K >= 3. MSC 2020: 90C25 (Primary); 65G20, 90C22, 37N40 (Secondary).",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
